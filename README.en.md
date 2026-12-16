@@ -1,8 +1,10 @@
 # FrameLog · 0.2.0
 
+**[Watch the 22-second bilingual demo](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html)** · Swap the second shot. Whose name stays in the credits? Check your answer against the English handoff.
+
 **[See the 12-second handoff in English](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)** · [Swap shot S02 in the Chinese editor](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html) · [Download ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip) · [简体中文](README.md) · [Run and test](docs/RUN.md) · [Standalone editor handoff](examples/river-handoff.html)
 
-FrameLog keeps the rejected takes and private notes in the creator's browser. An editor receives one offline page with the approved files, cut times, reasons for changes and exact credit lines. The editor uses Simplified Chinese. The read-only example above is available in English. [Watch the 16-second walkthrough with bilingual captions](https://shizhen-yi.github.io/shizhen-yi/framelog/demo.mp4).
+FrameLog keeps the rejected takes and private notes in the creator's browser. An editor receives one offline page with the approved files, cut times, reasons for changes and exact credit lines. The editor uses Simplified Chinese. The read-only example above is available in English.
 
 ![Offline editor sheet with a bridge shot replacement](docs/reader.png)
 
