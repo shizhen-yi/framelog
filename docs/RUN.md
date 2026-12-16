@@ -1,0 +1,46 @@
+# 运行与复测 · Run and verify
+
+[中文说明](../README.md) · [English](../README.en.md)
+
+## 启动 / Start
+
+在项目根目录执行。Run from the directory containing `index.html`. Only bind to loopback. No build step.
+
+```sh
+python3 -m http.server 8717 --bind 127.0.0.1
+```
+
+打开 [127.0.0.1:8717](http://127.0.0.1:8717/)。Ctrl+C stops the server. For an isolated read-only demo, open [river-handoff.html](../examples/river-handoff.html) directly in a browser with JavaScript disabled.
+
+## 复测 / Reproduce
+
+单元测试仅需 Node.js 22+ 内置模块。浏览器用例需本机可解析的 Playwright 及已装浏览器。环境变量 `NODE_PATH` 可指定模块目录，`PW_CHROMIUM` 和 `PW_WEBKIT` 可分别指定对应的浏览器可执行文件。测试不安装依赖。
+
+Use Node.js 22+ for unit tests. Browser tests expect an existing Playwright installation with its engines. Set `NODE_PATH` to the directory containing the Playwright module if needed. Optional `PW_CHROMIUM` and `PW_WEBKIT` point to compatible executable files. Tested with Playwright 1.62.1. The test harness starts an ephemeral loopback-only server, uses fresh browser contexts, rejects nonlocal page requests and shuts down the server.
+
+```sh
+node --test tests/unit.cjs
+mkdir -p ../work/qa
+FRAMELOG_EVIDENCE=../work/qa node tests/browser.cjs chromium
+FRAMELOG_EVIDENCE=../work/qa node tests/browser.cjs webkit
+python3 tests/check_exports.py ../work/qa
+```
+
+Use a fresh evidence directory. The browser suites exercise project creation, backup, imports, storage failures, two-window conflicts and the reader. They verify actual video playback with VP9 WebM in Chromium and H.264 MP4 in WebKit. An engine without those decoders can fail the playback test. Python 3 independently checks CSV and Markdown exports. Exported HTML is reopened directly with JavaScript disabled in a separate offline context.
+
+## 失败反例 / Negative cases
+
+| 操作 / Action | 应见结果 / Expected |
+|---|---|
+| 将 S02 B 关联至 `bridge.png`，再把 `dusk.png` 的副本改为同名并尝试重连 | Reject different bytes. A renamed copy of the original works. |
+| 不勾选保留副本，刷新页面 | Show missing media. Selection, source records and fingerprints remain. |
+| 导入 v1 样例，设置基线后修改一个镜头，另开窗口 | The second window can load the latest revision. Concurrent edits must not silently overwrite. |
+| 导入截断 JSON、未知版本、错误指纹或指向其他镜头的基线 | Reject without changing the current project. |
+| 新建项目，把测试文字分别放入私有引用、未选草稿和指令 | HTML with prompt disclosure off must exclude all three. |
+| 在工作页按 Alt / Option + 方向键切镜，刷新同一标签页 | Restore the last shot in this tab if session storage is available. |
+
+`tests/baseline.cjs` is an optional historical check. It accepts a separately preserved original HTML file with an exact matching SHA-256. It is not part of normal startup. `tests/fixtures.cjs` regenerates the two synthetic JSON fixtures if run explicitly.
+
+## 数据位置 / Data boundaries
+
+`src/core.js` handles project validation and the positive field list for handoff. `src/reader.js` builds a static, escaped document with embedded styling. `src/media.js` validates and decodes local media. `src/storage.js` stores snapshots and opt-in bytes under a separate local slot. No files are automatically uploaded. Clear a project from 项目 → 删除 after exporting a backup. Downloaded files must be managed separately.

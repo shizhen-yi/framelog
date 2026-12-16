@@ -1,0 +1,250 @@
+{
+  "format": "framelog",
+  "schemaVersion": 1,
+  "id": "demo-river",
+  "revision": 1,
+  "createdAt": "2026-01-01T12:00:00.000Z",
+  "updatedAt": "2026-01-01T12:00:00.000Z",
+  "title": "河岸一日",
+  "brief": "沿河而行，从晨雾中的江面到暮色里的码头。",
+  "target": 12,
+  "example": true,
+  "assets": [
+    {
+      "id": "R0",
+      "group": "R0",
+      "label": "水面参考",
+      "source": "晨光组",
+      "credit": "甲",
+      "reviewed": true,
+      "priv": ""
+    },
+    {
+      "id": "R1",
+      "group": "R1",
+      "label": "旧桥图",
+      "source": "桥影组",
+      "credit": "乙",
+      "reviewed": true,
+      "priv": ""
+    },
+    {
+      "id": "R2",
+      "group": "R2",
+      "label": "新桥图",
+      "source": "远山组",
+      "credit": "丙",
+      "reviewed": true,
+      "priv": ""
+    },
+    {
+      "id": "R3",
+      "group": "R3",
+      "label": "岸边参考",
+      "source": "渡口组",
+      "credit": "丁",
+      "reviewed": true,
+      "priv": ""
+    }
+  ],
+  "history": [
+    {
+      "shotId": "s1",
+      "from": null,
+      "to": "s1A",
+      "reason": "平推更适合开场",
+      "at": "2026-01-01T12:00:00.000Z",
+      "revision": 1,
+      "add": [
+        "甲"
+      ],
+      "remove": []
+    },
+    {
+      "shotId": "s2",
+      "from": null,
+      "to": "s2A",
+      "reason": "桥身轮廓清晰，水面衔接自然",
+      "at": "2026-01-01T12:00:00.000Z",
+      "revision": 1,
+      "add": [
+        "乙"
+      ],
+      "remove": []
+    },
+    {
+      "shotId": "s3",
+      "from": null,
+      "to": "s3A",
+      "reason": "靠岸动作完整",
+      "at": "2026-01-01T12:00:00.000Z",
+      "revision": 1,
+      "add": [
+        "丁"
+      ],
+      "remove": []
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "title": "江面",
+      "seconds": 4,
+      "objective": "薄雾初散，日光落在江面。",
+      "framing": "远景",
+      "motion": "平推",
+      "audio": "江水与风声",
+      "references": "",
+      "prompt": "平推江面",
+      "negative": "避免画面抖动",
+      "refs": [
+        "R0"
+      ],
+      "versions": [
+        {
+          "id": "s1A",
+          "shotId": "s1",
+          "file": "01a.mp4",
+          "priv": "",
+          "model": "模型甲",
+          "prompt": "平推江面",
+          "negative": "避免画面抖动",
+          "refs": [
+            "R0"
+          ],
+          "parent": null,
+          "createdAt": "2026-01-01T12:00:00.000Z",
+          "draft": false,
+          "legacy": ""
+        },
+        {
+          "id": "s1B",
+          "shotId": "s1",
+          "file": "01b.mp4",
+          "priv": "",
+          "model": "模型乙",
+          "prompt": "高位俯视",
+          "negative": "避免画面抖动",
+          "refs": [
+            "R0"
+          ],
+          "parent": null,
+          "createdAt": "2026-01-01T12:00:00.000Z",
+          "draft": false,
+          "legacy": ""
+        }
+      ],
+      "selectedVersionId": "s1A",
+      "state": "ready",
+      "legacy": ""
+    },
+    {
+      "id": "s2",
+      "title": "桥面",
+      "seconds": 5,
+      "objective": "船从桥下经过，保持水面与上个镜头连续。",
+      "framing": "全景",
+      "motion": "横移",
+      "audio": "江水与风声",
+      "references": "",
+      "prompt": "横移过桥",
+      "negative": "避免画面抖动",
+      "refs": [
+        "R0",
+        "R1"
+      ],
+      "versions": [
+        {
+          "id": "s2A",
+          "shotId": "s2",
+          "file": "02a.mp4",
+          "priv": "",
+          "model": "模型甲",
+          "prompt": "横移过桥",
+          "negative": "避免画面抖动",
+          "refs": [
+            "R0",
+            "R1"
+          ],
+          "parent": null,
+          "createdAt": "2026-01-01T12:00:00.000Z",
+          "draft": false,
+          "legacy": ""
+        },
+        {
+          "id": "s2B",
+          "shotId": "s2",
+          "file": "02b.mp4",
+          "priv": "",
+          "model": "模型乙",
+          "prompt": "固定机位等船",
+          "negative": "避免画面抖动",
+          "refs": [
+            "R0",
+            "R2"
+          ],
+          "parent": null,
+          "createdAt": "2026-01-01T12:00:00.000Z",
+          "draft": false,
+          "legacy": ""
+        }
+      ],
+      "selectedVersionId": "s2A",
+      "state": "ready",
+      "legacy": ""
+    },
+    {
+      "id": "s3",
+      "title": "靠岸",
+      "seconds": 3,
+      "objective": "暮色里小船抵达岸边，慢慢停稳。",
+      "framing": "中景",
+      "motion": "跟随",
+      "audio": "江水与风声",
+      "references": "",
+      "prompt": "跟随靠岸",
+      "negative": "避免画面抖动",
+      "refs": [
+        "R3"
+      ],
+      "versions": [
+        {
+          "id": "s3A",
+          "shotId": "s3",
+          "file": "03a.mp4",
+          "priv": "",
+          "model": "模型甲",
+          "prompt": "跟随靠岸",
+          "negative": "避免画面抖动",
+          "refs": [
+            "R3"
+          ],
+          "parent": null,
+          "createdAt": "2026-01-01T12:00:00.000Z",
+          "draft": false,
+          "legacy": ""
+        },
+        {
+          "id": "s3B",
+          "shotId": "s3",
+          "file": "03b.mp4",
+          "priv": "",
+          "model": "模型乙",
+          "prompt": "远景靠岸",
+          "negative": "避免画面抖动",
+          "refs": [
+            "R1",
+            "R3"
+          ],
+          "parent": null,
+          "createdAt": "2026-01-01T12:00:00.000Z",
+          "draft": false,
+          "legacy": ""
+        }
+      ],
+      "selectedVersionId": "s3A",
+      "state": "ready",
+      "legacy": ""
+    }
+  ]
+}

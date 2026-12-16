@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; frame-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>帧笺 · FrameLog</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/app.css">
+  <script defer src="src/core.js"></script>
+  <script defer src="src/storage.js"></script>
+  <script defer src="src/art.js"></script>
+  <script defer src="src/reader.js"></script>
+  <script defer src="src/media.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header><div class="site wrap">
+    <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#153e3b"/><path d="M9 10H30L25 16H9ZM9 19H23L18 25H9Z" fill="#d8f69e"/><path d="M9 28H16L11 33H9Z" fill="#fff"/></svg>帧笺 <b>FrameLog</b></div>
+    <div id="tools"></div>
+  </div></header>
+  <div class="wrap" id="notice" role="status"></div>
+  <main id="app" class="wrap"><p>正在打开本地项目…</p></main>
+  <footer class="wrap"><span>帧笺 &nbsp; / &nbsp; v0.2.0</span><span>本机预览 · 媒体不随交接发出 · 不连接生成服务</span></footer>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以打开本地镜头台。</noscript>
+</body>
+</html>

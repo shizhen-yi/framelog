@@ -1,0 +1,250 @@
+{
+  "id": "old-sample",
+  "title": "六镜迁移练习",
+  "brief": "双选与占位值",
+  "durationSec": 30,
+  "nodes": [
+    {
+      "id": "shot-1",
+      "type": "shot",
+      "title": "练习镜头 1",
+      "status": "draft",
+      "data": {
+        "id": "shot-1",
+        "shotNo": 1,
+        "title": "练习镜头 1",
+        "objective": "合成练习",
+        "durationSec": 5,
+        "framing": "远景",
+        "cameraMove": "平移",
+        "characterIds": [],
+        "styleIds": [],
+        "sceneIds": [],
+        "prompt": "旧镜头指令，时长 5 秒",
+        "negativePrompt": "",
+        "versions": [
+          {
+            "id": "v-1-a",
+            "label": "a",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          },
+          {
+            "id": "v-1-b",
+            "label": "b",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          }
+        ],
+        "selectedVersionId": "",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "shot-2",
+      "type": "shot",
+      "title": "练习镜头 2",
+      "status": "selected",
+      "data": {
+        "id": "shot-2",
+        "shotNo": 2,
+        "title": "练习镜头 2",
+        "objective": "合成练习",
+        "durationSec": 5,
+        "framing": "远景",
+        "cameraMove": "平移",
+        "characterIds": [],
+        "styleIds": [],
+        "sceneIds": [],
+        "prompt": "旧镜头指令，时长 5 秒",
+        "negativePrompt": "",
+        "versions": [
+          {
+            "id": "v-2-a",
+            "label": "a",
+            "model": "合成工具",
+            "status": "selected",
+            "resultUrl": "02a.mp4",
+            "reason": "原型占位理由"
+          },
+          {
+            "id": "v-2-b",
+            "label": "b",
+            "model": "合成工具",
+            "status": "selected",
+            "resultUrl": "02b.mp4",
+            "reason": "原型占位理由"
+          }
+        ],
+        "selectedVersionId": "v-2-a",
+        "status": "selected"
+      }
+    },
+    {
+      "id": "shot-3",
+      "type": "shot",
+      "title": "练习镜头 3",
+      "status": "draft",
+      "data": {
+        "id": "shot-3",
+        "shotNo": 3,
+        "title": "练习镜头 3",
+        "objective": "合成练习",
+        "durationSec": 5,
+        "framing": "远景",
+        "cameraMove": "平移",
+        "characterIds": [],
+        "styleIds": [],
+        "sceneIds": [],
+        "prompt": "旧镜头指令，时长 5 秒",
+        "negativePrompt": "",
+        "versions": [
+          {
+            "id": "v-3-a",
+            "label": "a",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          },
+          {
+            "id": "v-3-b",
+            "label": "b",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          }
+        ],
+        "selectedVersionId": "",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "shot-4",
+      "type": "shot",
+      "title": "练习镜头 4",
+      "status": "draft",
+      "data": {
+        "id": "shot-4",
+        "shotNo": 4,
+        "title": "练习镜头 4",
+        "objective": "合成练习",
+        "durationSec": 5,
+        "framing": "远景",
+        "cameraMove": "平移",
+        "characterIds": [],
+        "styleIds": [],
+        "sceneIds": [],
+        "prompt": "旧镜头指令，时长 5 秒",
+        "negativePrompt": "",
+        "versions": [
+          {
+            "id": "v-4-a",
+            "label": "a",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          },
+          {
+            "id": "v-4-b",
+            "label": "b",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          }
+        ],
+        "selectedVersionId": "",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "shot-5",
+      "type": "shot",
+      "title": "练习镜头 5",
+      "status": "draft",
+      "data": {
+        "id": "shot-5",
+        "shotNo": 5,
+        "title": "练习镜头 5",
+        "objective": "合成练习",
+        "durationSec": 5,
+        "framing": "远景",
+        "cameraMove": "平移",
+        "characterIds": [],
+        "styleIds": [],
+        "sceneIds": [],
+        "prompt": "旧镜头指令，时长 5 秒",
+        "negativePrompt": "",
+        "versions": [
+          {
+            "id": "v-5-a",
+            "label": "a",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          },
+          {
+            "id": "v-5-b",
+            "label": "b",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          }
+        ],
+        "selectedVersionId": "",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "shot-6",
+      "type": "shot",
+      "title": "练习镜头 6",
+      "status": "draft",
+      "data": {
+        "id": "shot-6",
+        "shotNo": 6,
+        "title": "练习镜头 6",
+        "objective": "合成练习",
+        "durationSec": 5,
+        "framing": "远景",
+        "cameraMove": "平移",
+        "characterIds": [],
+        "styleIds": [],
+        "sceneIds": [],
+        "prompt": "旧镜头指令，时长 5 秒",
+        "negativePrompt": "",
+        "versions": [
+          {
+            "id": "v-6-a",
+            "label": "a",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          },
+          {
+            "id": "v-6-b",
+            "label": "b",
+            "model": "合成工具",
+            "status": "generated",
+            "resultUrl": "待粘贴外部结果链接",
+            "reason": "原型占位理由"
+          }
+        ],
+        "selectedVersionId": "",
+        "status": "draft"
+      }
+    }
+  ],
+  "edges": [],
+  "risks": []
+}
