@@ -1,6 +1,6 @@
 # 帧笺 FrameLog　·　0.2.0
 
-**[先看剪辑交接单 →](https://shizhen-yi.github.io/shizhen-yi/framelog/)**　·　[到镜头台试换一版](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)　·　[下载项目 ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip)　·　[English](README.en.md)
+**[先看剪辑交接单 →](https://shizhen-yi.github.io/shizhen-yi/framelog/)**　·　[到镜头台试换一版](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)　·　[下载项目 ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip)　·　[English guide](README.en.md)　·　[English handoff](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)
 
 **第二镜换了，片尾该删掉谁？** 打开 12 秒的虚构短片交接单，找出 S02 的新文件和署名变化。再进入镜头台，点 **采用 B 版**，看确认框里的替换对照。
 
