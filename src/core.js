@@ -15,6 +15,17 @@
   const utf8 = s => new TextEncoder().encode(s).length;
   const present = s => !!s.trim() && !/^(未回填|待粘贴外部结果链接|待补|待填写|占位|placeholder|none|null|undefined|未记录|未知|待确认|未填写|未提供|n\/a|-+)$/i.test(s.trim());
   const safeText = s => !/(?:[a-z][\w+.-]*:\/\/|(?:^|\s)(?:[a-z]:[\\/]|~?\/|\.{1,2}\/)|[?&#](?:token|key|sign|auth|access_token)=|(?:bearer\s+|(?:token|secret|password|api[_-]?key)\s*[:=])|[\w.+-]+@[\w.-]+\.\w+)/i.test(s);
+  // Treat one spaced slash as a bilingual separator only inside a reason.
+  // Both clauses must independently pass the existing disclosure check.
+  function safeReason(value) {
+    if(safeText(value))return true;
+    const halves=value.split(' / ');
+    if(halves.length!==2||!halves.every(safeText))return false;
+    const [zh,en]=halves;
+    if(!/\p{Script=Han}[。！？]?$/u.test(zh))return false;
+    if(/[\\/\r\n]/.test(zh+en)||/\w\.\w/.test(en))return false;
+    return /^[A-Za-z][,.!?;:'() A-Za-z0-9-]*$/.test(en);
+  }
   function usable(v) {
     return present(v.file) && !/[<>:"/\\|?*#\x00-\x1f]/.test(v.file) &&
       !/^\.+$/.test(v.file.trim()) && safeText(v.file);
@@ -335,9 +346,9 @@
       if(prior&&prior!==v.id&&s.versions.find(x=>x.id===prior)?.file.trim().normalize().toLowerCase()===name)
         add('新旧版本使用同一交接名，请修订并给新版本唯一文件名');
       files.add(name);
-      const words=[s.title,v.file,v.model,reason(p,s)];
+      const words=[s.title,v.file,v.model];
       if(include)words.push(v.prompt,v.negative);
-      if(!words.every(safeText))add('交接字段疑似含链接、路径或凭据，请移除或关闭附带指令');
+      if(!words.every(safeText)||!safeReason(reason(p,s)))add('交接字段疑似含链接、路径或凭据，请移除或关闭附带指令');
       if(!v.refs.length)add('缺少来源。自制素材也需登记来源与署名要求');
       for(const ref of v.refs) {
         const a=getAsset(p,ref);

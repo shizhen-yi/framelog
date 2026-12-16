@@ -81,7 +81,7 @@ async function main(){
     const initial=F.parse(first).p;
     assert.equal(initial.shots.flatMap(s=>s.versions).length,6);
     await click(p,'choose');await click(p,'close');await check(p,'.adopted h3',/02a/);
-    await choose(p,'船入画完整，接下镜更顺');
+    await choose(p,'船入画完整，接下镜更顺 / The boat is clear.');
     await check(p,'.adopted h3',/02b/);
     assert.equal(await p.locator('.adopted').count(),1);
     const second=await backup(p);
@@ -102,11 +102,11 @@ async function main(){
     const englishText=await readerBody('en').innerText();
     assert.match(englishText,/EDITOR HANDOFF/);
     assert.match(englishText,/02a\.mp4/);assert.match(englishText,/02b\.mp4/);
-    assert.match(englishText,/船入画完整，接下镜更顺/);
+    assert.match(englishText,/船入画完整，接下镜更顺 \/ The boat is clear\./);
     assert.doesNotMatch(englishText,/私有引用|旧桥图|PRIVATE|SECRET/);
     const english=await download(p,()=>click(p,'html'));
     assert.match(english,/<html lang="en">/);
-    assert.match(english,/船入画完整，接下镜更顺/);
+    assert.match(english,/船入画完整，接下镜更顺 \/ The boat is clear\./);
     assert.doesNotMatch(english,/私有引用|旧桥图|PRIVATE|SECRET|<script|blob:|data:application/);
     const downloaded=await context(980,800);
     const downloadedPage=await downloaded.newPage();

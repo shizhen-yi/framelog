@@ -151,3 +151,24 @@ test('media records scoped by target, hash and size, cannot attach to ghost or o
     const q=F.clone(p);Object.assign(q.links[0],invalid);assert.throws(()=>F.parse(JSON.stringify(q)));
   }
 });
+
+test('bilingual handoff reasons survive the actual export filter',()=>{
+  for(const text of ['中文 / English','船入画完整 / The boat is clear.','画面较稳。 / Steadier shot']){
+    const p=fixture();F.choose(p,p.shots[1],'s2B',text);
+    assert.deepEqual(F.issues(p),[]);
+    assert.equal(F.brief(p).rows[1].reason,text);
+    assert.ok(reader(F.brief(p),null,'en').includes(text));
+    p.title=text;
+    assert.ok(F.issues(p).length>0,'the exception must not apply to other fields');
+  }
+});
+test('sensitive material in either half still blocks a handoff',()=>{
+  for(const text of ['/private/boat.mov','folder / secret.txt','船 / secret.txt','资料 / Library/file.mov',
+    '新镜头 / See private.txt now','船 / The scene is /private/file.mov','船 / ../secret','船 / mail@example.invalid',
+    '船 / Visit https://example.invalid','船 / This uses token=example','/private/boat.mov 画面 / Clear shot',
+    '附件 / C:\\Private\\shot.mov','中文 / A safe description / More text']){
+    const p=fixture();F.choose(p,p.shots[1],'s2B',text);
+    assert.ok(F.issues(p).some(message=>message.includes('路径')),text);
+    assert.throws(()=>F.brief(p));
+  }
+});
