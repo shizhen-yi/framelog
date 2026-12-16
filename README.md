@@ -1,8 +1,10 @@
 # 帧笺 FrameLog　·　0.2.0
 
-[下载项目 ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip)　/　[English](README.en.md)　/　[运行与复测](docs/RUN.md)　/　[只读交接样例](examples/river-handoff.html)
+**[先看剪辑交接单 →](https://shizhen-yi.github.io/shizhen-yi/framelog/)**　·　[到镜头台试换一版](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)　·　[下载项目 ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip)　·　[English](README.en.md)
 
-换掉第二镜以后，剪辑师要用哪份文件，片尾要改哪行？帧笺把答案放在一份能独立打开的网页里。创作者在自己的浏览器里保留候选、指令和来源，剪辑师拿到采用清单、替换对照和署名。
+**第二镜换了，片尾该删掉谁？** 打开 12 秒的虚构短片交接单，找出 S02 的新文件和署名变化。再进入镜头台，点 **采用 B 版**，看确认框里的替换对照。
+
+帧笺把 AI 视频的候选镜头、指令和来源留在创作者的浏览器里。剪辑师拿到独立网页，里面有采用清单、替换原因和片尾署名。视频文件另行传递。[运行与复测](docs/RUN.md) · [只读样例源码](examples/river-handoff.html)
 
 ![三镜交接网页，第二镜替换为 02b.mp4](docs/reader.png)
 

@@ -1,6 +1,6 @@
 # FrameLog · 0.2.0
 
-[Download ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip) · [简体中文](README.md) · [Run and test](docs/RUN.md) · [Standalone editor handoff](examples/river-handoff.html)
+**[See the 12-second handoff](https://shizhen-yi.github.io/shizhen-yi/framelog/)** · [Try replacing shot S02](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html) · [Download ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip) · [简体中文](README.md) · [Run and test](docs/RUN.md) · [Standalone editor handoff](examples/river-handoff.html)
 
 FrameLog keeps the rejected takes and private notes in the creator's browser. An editor receives one offline page with the approved files, cut times, reasons for changes and exact credit lines. The interface and example content are in Simplified Chinese.
 
