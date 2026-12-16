@@ -27,7 +27,9 @@ No app dependencies, accounts, API keys or generation services are required. Use
 1. **Pick a baseline.** In 交接清单 (handoff), select 设为下次交接基线 once the editor has received the current batch. This records the chosen versions, order, titles and timings for later comparisons. Without a baseline, each shot is compared against its last different pick.
 2. **Switch takes.** Select S02, choose 采用 B 版 and enter a reason. Use Alt / Option + left or right for navigation and Alt / Option + 1–9 to locate a take or open the confirmation. Narrow layouts have a quick switcher. Changes still need confirmation.
 3. **Trace sources.** 素材追溯 lists historical and active uses. The old bridge reference still occurs in 02A and 03B but neither is selected. Shared sources keep their credit until their last active use is removed.
-4. **Send the handoff.** Download HTML, CSV or Markdown. Only approved prompts and negatives can be included, by explicit choice. Check the visible text, filenames and permissions. The HTML includes only example artwork, never your local media. Keep the private JSON backup yourself.
+4. **Send the handoff.** Download HTML, CSV or Markdown. The handoff dialog has a `中文 / English` selector. English translates the handoff chrome while preserving project names, shot names, filenames, reasons, sources, credits, and other user-entered fields verbatim. Only approved prompts and negatives can be included, by explicit choice. Check the visible text, filenames and permissions. The HTML includes only example artwork, never your local media. Keep the private JSON backup yourself.
+
+Open the standalone [English read-only sample](examples/river-handoff-en.html) directly in a browser, print it, or save it as PDF. This is a separately localized showcase built from fictional input values, so names, shot titles, reasons, sources and credits in that sample are not translations of a user's project. Newly generated English handoffs use the same system-copy dictionary and privacy whitelist as the editor export.
 
 ## Build a project and preview local media
 

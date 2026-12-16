@@ -470,6 +470,7 @@ function mediaDialog(key){
 let delivery;
 function deliver(){
   modal('剪辑交接',`<div class="bar"><strong>${esc(p.title)} · r${p.revision}</strong>${chip('仅采用项')}</div>
+    <label class="field"><span>只读 HTML 语言 / HTML language</span><select id="handoffLanguage"><option value="zh">中文</option><option value="en">English</option></select></label>
     <label class="check"><input type="checkbox" id="sendPrompt">附上采用版指令和负向词（默认隐藏）</label>
     <div id="delivery"></div>`,'',null,true);
   dlg.classList.add('shipping');
@@ -482,14 +483,16 @@ function deliver(){
       return;
     }
     delivery=F.handoff(p,include);
-    delivery.html=renderReader(delivery.info,sceneArt);
+    delivery.html=renderReader(delivery.info,sceneArt,$('handoffLanguage').value);
     readerURL=URL.createObjectURL(new Blob([delivery.html],{type:'text/html;charset=utf-8'}));
     $('delivery').innerHTML=`<div class="actions exports">${btn('html','下载只读交接页','down','primary')}${btn('csv','下载 CSV','down')}${btn('md','下载 Markdown','down')}${btn('copyDelivery','复制交接','copy')}</div>
       <p class="sendNote">独立 HTML，可离线打开。请另行传递媒体。${p.links?.some(x=>!M.get(x.target))?'仍有本机媒体未重连，请核对交接文件。':''}</p>
       <iframe title="只读交接页预览" sandbox="" src="${readerURL}"></iframe>
       <div class="bar compareFooter"><small>${esc(delivery.info.comparison)}。对方收到本次清单后，可记录下次对照起点。</small>${btn('pin','设为下次交接基线','ok')}</div>`;
   };
-  $('sendPrompt').onchange=preview;preview();
+  $('sendPrompt').onchange=preview;
+  $('handoffLanguage').onchange=preview;
+  preview();
 }
 function tasks(){
   const pending=p.shots.map((s,i)=>F.selected(s)?'':[F.no(i)+' '+s.title+' · '+s.seconds+' 秒',s.prompt||'待补镜头指令',s.negative?'负向词　'+s.negative:'',s.state==='redo'?F.reason(p,s):''].filter(Boolean).join('\n')).filter(Boolean);

@@ -14,6 +14,8 @@ python3 -m http.server 8717 --bind 127.0.0.1
 
 ## 复测 / Reproduce
 
+The handoff dialog exposes a `中文 / English` selector. Switching it rebuilds the same privacy-filtered handoff from the same positive whitelist. User-entered project, shot, file, reason, source, credit, and optional prompt fields are not machine-translated.
+
 单元测试仅需 Node.js 22+ 内置模块。浏览器用例需本机可解析的 Playwright 及已装浏览器。环境变量 `NODE_PATH` 可指定模块目录，`PW_CHROMIUM` 和 `PW_WEBKIT` 可分别指定对应的浏览器可执行文件。测试不安装依赖。
 
 Use Node.js 22+ for unit tests. Browser tests expect an existing Playwright installation with its engines. Set `NODE_PATH` to the directory containing the Playwright module if needed. Optional `PW_CHROMIUM` and `PW_WEBKIT` point to compatible executable files. Tested with Playwright 1.62.1. The test harness starts an ephemeral loopback-only server, uses fresh browser contexts, rejects nonlocal page requests and shuts down the server.

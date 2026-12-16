@@ -70,43 +70,53 @@ footer{padding:24px 3px 40px;color:var(--muted);font-size:12px}
 @media print{body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:100%}.cover{min-height:125px;padding:20px 26px}h1{font-size:30px}
  .section{margin-top:15px;break-after:avoid}.change,.credit,.signal{break-inside:avoid}.take{grid-template-columns:105px 105px 1fr 1fr;gap:10px;padding:11px}.detail{grid-column:auto}.file,.fromto strong{font-size:14px}.sheet{overflow:visible}}
 `;
-  function reader(info,art){
+  function reader(info,art,language='zh'){
     const {title,total,revision,rows,changes,credits,added,removed,comparison}=info;
+    const en=language==='en';
+    const L=en?{
+      lang:'en', brand:'FrameLog', read:'Read-only', handoff:'Editor handoff', final:'Final selects', shots:rows.length===1?'shot':'shots', sec:'sec', changed:changes.length===1?'shot changed':'shots changed', credits:credits.length===1?'credit':'credits', art:'Synthetic example',
+      changes:changes.length?'Changes in this handoff':'Selected status', compare:comparison.replace(/^与交接基线\s*(r\d+)\s*对比$/,'Compared with handoff baseline $1').replace('逐镜对比上一个不同采用版','Compared shot by shot with the previous different selection'),
+      replace:'File replacement', reason:'Reason for selection', add:'New credit', remove:'Removed credit', list:'Selected shot list', order:'In edit order · time is planned start and end (min:sec)', creditsTitle:'End credits', creditsNote:'Current selections only, deduplicated by source and credit', media:'Read-only handoff · Transfer media separately. Verify filenames, credits, and usage rights.', noChange:'No shot change or new shot was recorded. Follow the list below.', instruction:'Selected prompt', negative:'Negative prompt', ver:'Version', model:'Model', source:'Source'
+    }:{
+      lang:'zh-CN', brand:'帧笺', read:'只读', handoff:'剪辑交接', final:'Final selects', shots:'镜头', sec:'秒', changed:'镜变更', credits:'项署名', art:'示例插画',
+      changes:changes.length?'本次变更':'采用状态', compare:comparison, replace:'替换文件', reason:'采用理由', add:'新增署名', remove:'移除署名', list:'采用清单', order:'按剪辑顺序排列 · 时间为计划起止点（分:秒）', creditsTitle:'片尾署名', creditsNote:'仅保留当前采用项，按来源与署名去重', media:'只读交接页 · 媒体另行传递。请核对文件名、署名与授权范围。', noChange:'没有记录到换版或新增镜头，请按下方清单剪辑。', instruction:'采用指令', negative:'负向词', ver:'版', model:'模型', source:'来源'
+    };
+    const changeWhat=what=>String(what).replace(/(\d+)s → (\d+)s/g,'$1 sec → $2 sec').replace(/原\s+/g,'Previous ').replace(/更名/g,'Renamed').replace(/新增镜头/g,'New shot').replace(/替换文件/g,'File replaced');
     const artFor=r=>{
       const match=info.example&&r.file.match(/^0([123])([ab])\.mp4$/);
       if(!match||!art)return '';
       const src=art((Number(match[1])-1)*2+Number(match[2]==='b'));
-      return src.startsWith('data:image/svg+xml;')?`<img alt="示例插画" src="${esc(src)}">`:'';
+      return src.startsWith('data:image/svg+xml;')?`<img alt="${en?'Synthetic illustration':'示例插画'}" src="${esc(src)}">`:'';
     };
     const hero=artFor(rows.find(r=>r.changed)||rows[0]);
-    const names=arr=>arr.map(x=>esc(x.name)+'（'+esc(x.source)+'）').join('、')||'无';
+    const names=arr=>arr.map(x=>en?`${esc(x.name)} (${esc(x.source)})`:esc(x.name)+'（'+esc(x.source)+'）').join(en?', ':'、')|| (en?'None':'无');
     const section=(i,name,note)=>`<div class="section"><h2><span class="idx">0${i} /</span>${name}</h2><small>${esc(note)}</small></div>`;
     return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="${L.lang}"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · 剪辑交接 r${revision}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ${L.handoff} r${revision}</title>
 <style>${css}</style></head><body><main>
-<header><div class="mark"><i class="logo"></i>帧笺 <span>FrameLog</span></div><div class="badge"><span class="mono">Editor handoff</span><span class="rev">只读 · r${revision}</span></div></header>
-<div class="cover">${hero||'<div class="band"></div>'}<div><span class="label">剪辑交接 &nbsp; / &nbsp; Final selects</span><h1>${esc(title)}</h1>
-<div class="meta">${rows.length} 镜头<i></i>${total} 秒<i></i>${changes.length} 镜变更<i></i>${credits.length} 项署名</div></div>${hero?'<span class="stamp">示例插画</span>':''}</div>
-${section(1,changes.length?'本次变更':'采用状态',comparison)}
+<header><div class="mark"><i class="logo"></i>${L.brand}${en?'':' <span>FrameLog</span>'}</div><div class="badge"><span class="mono">${L.handoff}</span><span class="rev">${L.read} · r${revision}</span></div></header>
+<div class="cover">${hero||'<div class="band"></div>'}<div><span class="label">${L.handoff} &nbsp; / &nbsp; ${L.final}</span><h1>${esc(title)}</h1>
+<div class="meta">${rows.length} ${L.shots}<i></i>${total} ${L.sec}<i></i>${changes.length} ${L.changed}<i></i>${credits.length} ${L.credits}</div></div>${hero?`<span class="stamp">${L.art}</span>`:''}</div>
+${section(1,L.changes,L.compare)}
 <section class="changes">
-${changes.map(c=>`<article class="change"><div><h3>${c.no}　${esc(c.title)}</h3><small>${esc(c.what)}</small></div><div class="fromto">${c.from&&c.from!==c.to?`<del>${esc(c.from)}</del><span>→</span>`:''}<strong>${esc(c.to)}</strong></div><div class="explain"><small>采用理由</small>${esc(c.reason)}</div></article>`).join('')||'<div class="signal">没有记录到换版或新增镜头，请按下方清单剪辑。</div>'}
-<div class="signal"><span class="plus">＋ 新增署名　${names(added)}</span><span class="minus">− 移除署名　${names(removed)}</span></div>
+${changes.map(c=>`<article class="change"><div><h3>${c.no}　${esc(c.title)}</h3><small>${esc(en?changeWhat(c.what):c.what)}</small></div><div class="fromto">${c.from&&c.from!==c.to?`<del>${esc(c.from)}</del><span>→</span>`:''}<strong>${esc(c.to)}</strong></div><div class="explain"><small>${L.reason}</small>${esc(c.reason)}</div></article>`).join('')||`<div class="signal">${L.noChange}</div>`}
+<div class="signal"><span class="plus">＋ ${L.add}　${names(added)}</span><span class="minus">− ${L.remove}　${names(removed)}</span></div>
 </section>
-${section(2,'采用清单','按剪辑顺序排列 · 时间为计划起止点（分:秒）')}
+${section(2,L.list,L.order)}
 <div class="strip">${rows.map(r=>`<span class="${r.changed?'hot':''}" style="flex:${r.seconds}"></span>`).join('')}</div>
 <section class="sheet">
 ${rows.map(r=>`<article class="take ${r.changed?'hit':''}"><div class="thumb">${artFor(r)||r.no}</div>
 <div><div class="sn">${r.no}　${esc(r.title)}</div><time>${r.span}</time></div>
-<div class="fileBlock"><div class="file">${esc(r.file)}</div><div class="tag"><span class="pill">${r.label} 版</span><small>${r.seconds}s　·　${esc(r.model)}</small></div></div>
+<div class="fileBlock"><div class="file">${esc(r.file)}</div><div class="tag"><span class="pill">${en?L.ver+' ':''}${r.label}${en?'':' 版'}</span><small>${r.seconds}${en?' sec':'s'}　·　${en?L.model+' ':''}${esc(r.model)}</small></div></div>
 <div class="detail"><div class="reason">${esc(r.reason)}</div>${r.sources.map(a=>`<div class="ref">${esc(a.label)}　/　${esc(a.source)}　·　${esc(a.credit)}</div>`).join('')}</div>
-${r.prompt?`<div class="prompt">采用指令　${esc(r.prompt)}${r.negative?'\n负向词　'+esc(r.negative):''}</div>`:''}
+${r.prompt?`<div class="prompt">${L.instruction}　${esc(r.prompt)}${r.negative?'\n'+L.negative+'　'+esc(r.negative):''}</div>`:''}
 </article>`).join('')}
 </section>
-${section(3,'片尾署名','仅保留当前采用项，按来源与署名去重')}
+${section(3,L.creditsTitle,L.creditsNote)}
 <section class="end credits">${credits.map(x=>`<div class="credit"><strong>${esc(x.name)}</strong><small>${esc(x.source)}　·　${x.shots.join(' / ')}</small></div>`).join('')}</section>
-<footer><span>只读交接页 · 媒体另行传递。请核对文件名、署名与授权范围。</span><span>FrameLog　/　r${revision}</span></footer>
+<footer><span>${L.media}</span><span>FrameLog　/　r${revision}</span></footer>
 </main></body></html>`;
   }
   if(typeof module!=='undefined')module.exports=reader;else root.renderReader=reader;

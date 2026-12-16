@@ -126,6 +126,22 @@ test('data minimization for public HTML, private values and literal markup stay 
   assert.doesNotMatch(html,/never-write|<script|<form|<iframe|blob:|01b\.mp4/);
   assert.match(reader(F.brief(p,true)),/never-write/);
 });
+test('English reader preserves user fields while translating the handoff chrome',()=>{
+  const p=fixture();swap(p);p.title='My River Cut';p.shots[1].title='Bridge S02';
+  const html=reader(F.brief(p),'', 'en');
+  assert.match(html,/<html lang="en">/);
+  assert.match(html,/Editor handoff/);
+  assert.match(html,/Bridge S02/);
+  assert.match(html,/02a\.mp4/);
+  assert.match(html,/02b\.mp4/);
+  assert.doesNotMatch(html,/剪辑交接|采用清单|片尾署名/);
+});
+test('English reader translates generated change labels but preserves user text',()=>{
+  const p=fixture();swap(p);const html=reader(F.brief(p),'', 'en');
+  assert.match(html,/FrameLog/);assert.doesNotMatch(html,/FrameNote|FrameLog\s*<span>FrameLog/);
+  assert.match(html,/File replaced/);assert.doesNotMatch(html,/替换文件|新增镜头|更名|与交接基线|逐镜对比上一个不同采用版/);
+  assert.match(html,/甲|丙|丁/); // credit names are user-entered and remain verbatim
+});
 test('media records scoped by target, hash and size, cannot attach to ghost or overwrite',()=>{
   const p=fixture(),data={hash:'d'.repeat(64),size:256,type:'image/png'};
   F.link(p,'R0',data);F.link(p,'R0',data);
