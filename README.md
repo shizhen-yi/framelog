@@ -4,7 +4,7 @@
 
 **[先看剪辑交接单 →](https://shizhen-yi.github.io/shizhen-yi/framelog/)**　·　[到镜头台试换一版](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)　·　[下载项目 ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip)　·　[English guide](README.en.md)　·　[English handoff](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)
 
-打开 12 秒的虚构短片交接单，找出 S02 的新文件和署名变化。再进入镜头台，点 **采用 B 版**，看确认框里的替换对照。
+打开 12 秒的虚构短片交接单，找出 S02 从 **02a → 02b** 的替换。水面参考没换，甲留下。桥的参考换了，乙就该换成丙。再进入镜头台，点 **采用 B 版**，看确认框里的替换对照。
 
 帧笺把 AI 视频的候选镜头、指令和来源留在创作者的浏览器里。剪辑师拿到独立网页，里面有采用清单、替换原因和片尾署名。视频文件另行传递。[运行与复测](docs/RUN.md) · [只读样例源码](examples/river-handoff.html)
 

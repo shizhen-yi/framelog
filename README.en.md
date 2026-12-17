@@ -4,7 +4,7 @@
 
 **[See the 12-second handoff in English](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)** · [Swap shot S02 in the Chinese editor](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html) · [Download ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip) · [简体中文](README.md) · [Run and test](docs/RUN.md) · [Standalone editor handoff](examples/river-handoff.html)
 
-FrameLog keeps the rejected takes and private notes in the creator's browser. An editor receives one offline page with the approved files, cut times, reasons for changes and exact credit lines. The editor uses Simplified Chinese. The read-only example above is available in English.
+FrameLog keeps the rejected takes and private notes in the creator's browser. An editor receives one offline page with the approved files, cut times, reasons for changes and exact credit lines. The editor uses Simplified Chinese. The English walkthrough lets you compare both cuts.
 
 ![Offline editor sheet with a bridge shot replacement](docs/reader.png)
 
@@ -12,7 +12,7 @@ FrameLog keeps the rejected takes and private notes in the creator's browser. An
 
 Download [river-handoff.html](examples/river-handoff.html) and open it directly. You can move this single file to another computer. It uses no scripts, network, local storage or neighboring files. Send the actual footage separately.
 
-In the synthetic example, keep **01a.mp4** and **03a.mp4**. From 00:04 to 00:09 replace **02a.mp4** with **02b.mp4**. The full boat enters the frame in B, making the next cut smoother. Add credit 丙, remove 乙 and keep 甲 and 丁. The 12-second timings come from the plan, without inspecting source media.
+In the synthetic example, keep **01a.mp4** and **03a.mp4**. Switch **02a.mp4** to **02b.mp4** for 00:04–00:09. Both cuts use A’s water reference. The bridge image changes from B to C. D stays on the third shot. The full boat enters the frame in B, making the next cut smoother. The 12-second timings come from the plan, without inspecting source media.
 
 ## Open the creator’s desk
 
