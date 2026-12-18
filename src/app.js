@@ -198,6 +198,7 @@ function workstation(){
     ${openFields?shotEditor(s):''}
     ${s.legacy?`<p class="warn">${esc(s.legacy)}。原型记录仅供核对，请补充来源、指令并重新选择。</p>`:''}
     <div class="cards">${versions.map((ver,i)=>versionCard(s,ver,i)).join('')||`<div class="blank"><h3>为这个镜头收集候选</h3><p>手动记录模型、提示词和文件名，不上传媒体。</p>${btn('newVersion','建立 A 版','plus','primary')}</div>`}</div>
+    ${p.example&&p.shots.indexOf(s)===1?`<section class="cutEvidence" aria-label="S02 file and credit change"><div><small>原始示例　/　02a → 02b　/　S02</small><strong>替换文件</strong><span><del>02a.mp4</del>　→　<b>02b.mp4</b></span><em>船入画完整，接下镜更顺</em></div><div><small>原始示例　/　片尾署名</small><strong>选择 B 版后</strong><span class="creditsDelta"><b>甲</b> 保留　<span>乙</span> 移除　<b>丙</b> 新增</span><em>确认后写入交接清单。丁仍在第三镜。</em></div></section>`:''}
     <section class="decision"><div class="medal">${icon(v?'ok':'time')}</div>
     <div class="grow"><strong>${v?'当前采用 '+F.label(s,v)+' 版':s.state==='redo'?'需要重做':'等待选版'}</strong>
       <p>${esc(F.reason(p,s)||'核对候选结果和素材，填写采用理由。')}</p></div>

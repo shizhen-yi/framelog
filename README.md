@@ -1,14 +1,16 @@
-# 帧笺 FrameLog　·　0.2.0
+# 帧笺 FrameLog · 0.2.0
 
-**[看 22 秒双语演示](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html)**　第二镜从 A 换到 B，谁的名字该留在片尾？看完可以直接打开英文交接单，核对文件和署名。
+**第二个镜头换了，片尾该删掉谁？**　[English guide](README.en.md)
 
-**[先看剪辑交接单 →](https://shizhen-yi.github.io/shizhen-yi/framelog/)**　·　[到镜头台试换一版](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)　·　[下载项目 ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip)　·　[English guide](README.en.md)　·　[English handoff](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)
+选中 S02 桥面，从 A 换到 B。水面参考仍然来自甲，桥的参考从乙换成丙。确认采用后打开交接清单，看看谁还在片尾。
 
-打开 12 秒的虚构短片交接单，找出 S02 从 **02a → 02b** 的替换。水面参考没换，甲留下。桥的参考换了，乙就该换成丙。再进入镜头台，点 **采用 B 版**，看确认框里的替换对照。
+**[在镜头台试换一版 →](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)**
 
-帧笺把 AI 视频的候选镜头、指令和来源留在创作者的浏览器里。剪辑师拿到独立网页，里面有采用清单、替换原因和片尾署名。视频文件另行传递。[运行与复测](docs/RUN.md) · [只读样例源码](examples/river-handoff.html)
+![第二镜换版与片尾署名交接](docs/cut-credits-zh.png)
 
-![三镜交接网页，第二镜替换为 02b.mp4](docs/reader.png)
+帧笺把 AI 视频的候选镜头、指令和来源留在创作者的浏览器里。剪辑师拿到独立网页，里面有采用文件名、替换原因和片尾署名。视频文件另行传递。[运行与复测](docs/RUN.md) · [只读样例源码](examples/river-handoff.html)
+
+[看 22 秒双语演示](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html) · [查看交接单](https://shizhen-yi.github.io/shizhen-yi/framelog/) · [英文交接单](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html) · [下载项目 ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip)
 
 ## 先以剪辑者的身份打开
 

@@ -1,12 +1,16 @@
 # FrameLog · 0.2.0
 
-**[Watch the 22-second bilingual demo](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html)** · Swap the second shot. Whose name stays in the credits? Check your answer against the English handoff.
+**Swap the bridge shot. Who leaves the credits?**　[简体中文](README.md)
 
-**[See the 12-second handoff in English](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)** · [Swap shot S02 in the Chinese editor](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html) · [Download ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip) · [简体中文](README.md) · [Run and test](docs/RUN.md) · [Standalone editor handoff](examples/river-handoff.html)
+In a fictional 12-second film, switch **Previous · 02a** to **Final · 02b**. The water reference stays. The bridge changes from contributor B to C. Contributor D is still on shot 3.
 
-FrameLog keeps the rejected takes and private notes in the creator's browser. An editor receives one offline page with the approved files, cut times, reasons for changes and exact credit lines. The editor uses Simplified Chinese. The English walkthrough lets you compare both cuts.
+**[Compare the two cuts in the English handoff →](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)**
 
-![Offline editor sheet with a bridge shot replacement](docs/reader.png)
+![The changed shot and its credit handoff](docs/cut-credits-en.png)
+
+FrameLog keeps rejected takes and private notes in the creator's browser. An editor receives one offline page with approved filenames, cut times, reasons for changes and exact credit lines. Video files are sent separately. The English walkthrough lets you compare both cuts.
+
+[Watch the bilingual demo](https://shizhen-yi.github.io/shizhen-yi/framelog/watch.html) · [Make the edit in Chinese](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html) · [Download ZIP](https://github.com/shizhen-yi/framelog/archive/refs/heads/main.zip) · [Run and test](docs/RUN.md)
 
 ## Start with the editor’s view
 

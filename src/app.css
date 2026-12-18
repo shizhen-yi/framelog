@@ -297,3 +297,6 @@ dialog .dmain{min-width:0}
 .privateFields summary{cursor:pointer}
 .privateFields label{margin-top:10px}
 @media(max-width:720px){.startHere .create svg{display:none}.startHere .create{top:8px;right:52px}.stage .jump button{min-height:38px}}
+/* Round 21 visible S02 evidence strip */
+.cutEvidence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;padding:14px;border:1px solid #b7c7a3;border-radius:12px;background:#f4f8e9}.cutEvidence>div{display:grid;gap:5px;padding:10px 12px;background:#fff;border-radius:8px}.cutEvidence small{color:#466b51;font:700 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em}.cutEvidence strong{font-size:14px}.cutEvidence span{font-size:20px}.cutEvidence em{font-style:normal;font-size:12px;color:#5a665c}.cutEvidence .creditsDelta span{color:#9b3f37;text-decoration:line-through}.cutEvidence .creditsDelta b{color:#2d714d}
+@media(max-width:680px){.cutEvidence{grid-template-columns:1fr;gap:8px;padding:10px}.cutEvidence span{font-size:18px}}
