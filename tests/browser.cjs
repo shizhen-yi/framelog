@@ -7,7 +7,8 @@ const F=require('../src/core.js');
 const dir=path.resolve(__dirname,'..');
 const files=['index.html','src/app.css','src/art.js','src/core.js','src/storage.js','src/app.js','src/reader.js','src/media.js'];
 const server=http.createServer((req,res)=>{
-  const name=req.url==='/'?'index.html':req.url.slice(1);
+  const route=req.url.split('?')[0];
+  const name=route==='/'?'index.html':route.slice(1);
   if(!files.includes(name)||req.method!=='GET'){res.writeHead(404);res.end();return}
   res.setHeader('Content-Type',name.endsWith('.css')?'text/css':name.endsWith('.js')?'text/javascript':'text/html; charset=utf-8');
   res.end(fs.readFileSync(path.join(dir,name)));
@@ -71,6 +72,53 @@ async function main(){
     const p=await ctx.newPage();await p.goto(location);await p.locator('.shotRow').first().waitFor();return p;
   };
   try{
+    const bilingual=await context(360,850);
+    try {
+      const eng=await open(bilingual,url+'?lang=en&source=demo#shots');
+      await check(eng,'h1',/A River Day/);
+      await check(eng,'#tools',/Handoff/);
+      await click(eng,'choose');
+      await check(eng,'#dialog',/Contributor C/);
+      await check(eng,'#dialog',/Contributor B/);
+      const reason='项目 备份 交接清单 / Bridge stays in frame';
+      await eng.fill('[name=reason]',reason);
+      await submit(eng);
+      await eng.waitForFunction(()=>document.querySelector('#saved').innerText.includes('Saved locally'));
+      const englishBefore=F.parse(await backup(eng)).p;
+      assert.equal(englishBefore.shots[1].versions[1].file,'02b.mp4');
+      await check(eng,'.adopted h3',/02b\.mp4/);
+      await click(eng,'deliver');
+      assert.equal(await eng.locator('#handoffLanguage').inputValue(),'en');
+      const exportPage=await download(eng,()=>click(eng,'html'));
+      assert.match(exportPage,/<html lang="en">/);
+      assert.ok(exportPage.includes(reason));
+      await eng.selectOption('#handoffLanguage','zh');
+      assert.match(await download(eng,()=>click(eng,'html')),/<html lang="zh-CN">/);
+      await click(eng,'close');
+      for(const language of ['zh','en']){
+        await eng.click('#language');
+        const address=new URL(eng.url());
+        assert.equal(address.searchParams.get('lang'),language);
+        assert.equal(address.searchParams.get('source'),'demo');
+        assert.equal(address.hash,'#shots');
+        await check(eng,'h1',/A River Day/);
+        assert.ok((await text(eng,'.decision')).includes(reason));
+        assert.ok(await eng.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      }
+      assert.deepEqual(F.parse(await backup(eng)).p,englishBefore);
+      await eng.reload();
+      await check(eng,'#tools',/Handoff/);
+      await check(eng,'.adopted h3',/02b\.mp4/);
+      await click(eng,'projectEdit');
+      await eng.fill('[name=title]','项目 备份 · Projects');
+      await submit(eng);
+      await eng.click('#language');
+      await eng.click('#language');
+      assert.equal(await text(eng,'h1'),'项目 备份 · Projects');
+      log('PASS English bridge decision, bilingual downloads, language switch and private data');
+    } finally {
+      await bilingual.close();
+    }
     const ctx=await context(),p=await open(ctx);
     await save(p);
     await check(p,'.adopted h3',/02a\.mp4/);

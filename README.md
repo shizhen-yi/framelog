@@ -18,6 +18,10 @@
 
 这段虚构短片长 12 秒。S02 是 00:04 至 00:09，改用 **02b.mp4**，原因是船入画完整，接下镜更顺。S01 与 S03 继续用 01a.mp4、03a.mp4。片尾新增丙、移除乙、保留甲和丁。时间范围是按计划时长累加的剪辑参考。媒体须另行传递。
 
+## 用英文工作台试一次
+
+[打开英文镜头台](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en)。初次进入会看到三镜样例 **A River Day**。已有本机项目时，点击 **Projects → Open sample copy** 可以另开一份英文样例。点击顶部语言按钮切回中文，项目名、文件名、提示词、选版理由和署名保持原文。只读交接页默认跟随工作台语言，也可以在交接窗口单独切换。
+
 ## 再以创作者的身份启动
 
 保留完整目录。可先双击 [index.html](index.html) 看示例。稳定保存、内容指纹和多标签操作建议用同一个本机地址。在此目录运行下列命令，然后打开 [本机镜头台](http://127.0.0.1:8717/)。按 Ctrl+C 停止服务。
@@ -68,7 +72,7 @@ python3 -m http.server 8717 --bind 127.0.0.1
 ## 测试与分发
 
 ```sh
-node --test tests/unit.cjs
+node --test tests/unit.cjs tests/locale.cjs
 node tests/browser.cjs chromium
 node tests/browser.cjs webkit
 ```

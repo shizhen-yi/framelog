@@ -10,7 +10,7 @@
 python3 -m http.server 8717 --bind 127.0.0.1
 ```
 
-打开 [127.0.0.1:8717](http://127.0.0.1:8717/)。Ctrl+C stops the server. For an isolated read-only demo, open [river-handoff.html](../examples/river-handoff.html) directly in a browser with JavaScript disabled.
+打开 [127.0.0.1:8717](http://127.0.0.1:8717/)。Open [the English studio](http://127.0.0.1:8717/?lang=en) or use the language button. Ctrl+C stops the server. For an isolated read-only demo, open [river-handoff.html](../examples/river-handoff.html) directly in a browser with JavaScript disabled.
 
 ## 复测 / Reproduce
 
@@ -21,7 +21,7 @@ The handoff dialog exposes a `中文 / English` selector. Switching it rebuilds 
 Use Node.js 22+ for unit tests. Browser tests expect an existing Playwright installation with its engines. Set `NODE_PATH` to the directory containing the Playwright module if needed. Optional `PW_CHROMIUM` and `PW_WEBKIT` point to compatible executable files. Tested with Playwright 1.62.1. The test harness starts an ephemeral loopback-only server, uses fresh browser contexts, rejects nonlocal page requests and shuts down the server.
 
 ```sh
-node --test tests/unit.cjs
+node --test tests/unit.cjs tests/locale.cjs
 mkdir -p ../work/qa
 FRAMELOG_EVIDENCE=../work/qa node tests/browser.cjs chromium
 FRAMELOG_EVIDENCE=../work/qa node tests/browser.cjs webkit

@@ -103,30 +103,48 @@
     need(!p.links?.some(x=>x.target===ref),'素材有关联指纹，请保留该修订');
     p.assets=p.assets.filter(a=>a.id!==ref);
   }
-  function practice() {
-    const p=project('六镜练习',['开场环境','人物入场','细节特写','视角切换','动作衔接','结尾留白'],45);
+  function practice(lang='zh') {
+    const english=lang==='en';
+    const titles=english
+      ? ['Opening river','Bridge arrival','Close detail','Point-of-view turn','Motion match','Quiet ending']
+      : ['开场环境','人物入场','细节特写','视角切换','动作衔接','结尾留白'];
+    const p=project(english?'Six-shot practice':'六镜练习',titles,45);
     for(const s of p.shots){
-      s.prompt=s.title+'，时长 '+s.seconds+' 秒';
+      s.prompt=english?s.title+', duration '+s.seconds+' sec':s.title+'，时长 '+s.seconds+' 秒';
       s.versions.push(draft(s),draft(s));
     }
     return p;
   }
-  function demo() {
-    const p=project('河岸一日',['江面','桥面','靠岸'],12);
+
+  function demo(lang='zh') {
+    const english=lang==='en';
+    const p=project(english?'A River Day':'河岸一日',english?['River surface','Bridge','Landing']:['江面','桥面','靠岸'],12);
     p.example=true;
-    p.brief='沿河而行，从晨雾中的江面到暮色里的码头。';
-    p.assets=[['水面参考','晨光组','甲'],['旧桥图','桥影组','乙'],['新桥图','远山组','丙'],['岸边参考','渡口组','丁']]
-      .map(([a,b,c],i)=>({...asset(a,b,c,true),id:'R'+i,group:'R'+i}));
-    const data=[
-      [4,'薄雾初散，日光落在江面。','远景','平推','平推江面','高位俯视',[0],[0],'平推更适合开场'],
-      [5,'船从桥下经过，保持水面与上个镜头连续。','全景','横移','横移过桥','固定机位等船',[0,1],[0,2],'桥身轮廓清晰，水面衔接自然'],
-      [3,'暮色里小船抵达岸边，慢慢停稳。','中景','跟随','跟随靠岸','远景靠岸',[3],[1,3],'靠岸动作完整']
-    ];
+    p.brief=english?'Follow the river from morning mist to the ferry landing, with one bridge take revised for a cleaner cut.':'沿河而行，从晨雾中的江面到暮色里的码头。';
+    const sourceRows=english
+      ? [['Water reference','Morning Light Group','Contributor A (甲)'],
+        ['Old bridge image','Bridge Shadow Group','Contributor B (乙)'],
+        ['New bridge image','Far Mountain Group','Contributor C (丙)'],
+        ['Shore reference','Ferry Crossing Group','Contributor D (丁)']
+      ]
+      : [['水面参考','晨光组','甲'],['旧桥图','桥影组','乙'],['新桥图','远山组','丙'],['岸边参考','渡口组','丁']
+      ];
+    p.assets=sourceRows.map(([a,b,c],i)=>({...asset(a,b,c,true),id:'R'+i,group:'R'+i}));
+    const data=english
+      ? [
+        [4,'Morning mist lifts as light reaches the river surface.','Wide shot','Straight push','Push across the river','High overhead view',[0],[0],'A straight push works better for the opening'],
+        [5,'A boat crosses under the bridge. Keep the water continuous with the previous shot.','Wide shot','Lateral move','Move across the bridge','Locked camera on the boat',[0,1],[0,2],'The bridge stays clear and the water matches the previous shot'],
+        [3,'The small boat reaches the shore and comes to a complete stop.','Medium shot','Follow','Follow the landing','Wide landing view',[3],[1,3],'The landing action is complete']
+      ]
+      : [
+        [4,'薄雾初散，日光落在江面。','远景','平推','平推江面','高位俯视',[0],[0],'平推更适合开场'],
+        [5,'船从桥下经过，保持水面与上个镜头连续。','全景','横移','横移过桥','固定机位等船',[0,1],[0,2],'桥身轮廓清晰，水面衔接自然'],
+        [3,'暮色里小船抵达岸边，慢慢停稳。','中景','跟随','跟随靠岸','远景靠岸',[3],[1,3],'靠岸动作完整']
+      ];
     p.shots.forEach((s,i)=>{
       const [seconds,objective,framing,motion,a,b,ra,rb,why]=data[i];
-      Object.assign(s,{seconds,objective,framing,motion,prompt:a,refs:ra.map(n=>'R'+n),audio:'江水与风声',negative:'避免画面抖动'});
-      s.versions=[a,b].map((prompt,j)=>({...draft(s),file:'0'+(i+1)+(j?'b':'a')+'.mp4',model:j?'模型乙':'模型甲',prompt,
-        refs:(j?rb:ra).map(n=>'R'+n),draft:false}));
+      Object.assign(s,{seconds,objective,framing,motion,prompt:a,refs:ra.map(n=>'R'+n),audio:english?'River and wind ambience':'江水与风声',negative:english?'Avoid camera shake':'避免画面抖动'});
+      s.versions=[a,b].map((prompt,j)=>({...draft(s),file:'0'+(i+1)+(j?'b':'a')+'.mp4',model:english?(j?'Model B (乙)':'Model A (甲)'):(j?'模型乙':'模型甲'),prompt,refs:(j?rb:ra).map(n=>'R'+n),draft:false}));
       choose(p,s,s.versions[0].id,why);
     });
     p.revision=1;
@@ -329,31 +347,33 @@
   }
 
 
-  function issues(p,include=false) {
+  function issues(p,include=false,lang='zh') {
+    const en=lang==='en';
+    const text=(zh,english)=>en?english:zh;
     const alerts=[],files=new Set();
-    if(!present(p.title))alerts.push('请补项目名');
-    if(!p.target||total(p)!==p.target)alerts.push('时长合计 '+total(p)+' 秒，目标 '+p.target+' 秒');
-    if(!safeText(p.title))alerts.push('项目名疑似含私有地址或凭据');
+    if(!present(p.title))alerts.push(text('请补项目名','Please add a project name'));
+    if(!p.target||total(p)!==p.target)alerts.push(text('时长合计 '+total(p)+' 秒，目标 '+p.target+' 秒','Total duration '+total(p)+' seconds; target '+p.target+' seconds'));
+    if(!safeText(p.title))alerts.push(text('项目名疑似含私有地址或凭据','Project name may contain a private path or credential'));
     p.shots.forEach((s,i)=>{
       const add=t=>alerts.push(no(i)+' · '+t);
       const v=selected(s);
-      if(!s.seconds||!present(s.title))add('请补镜头名与正整数时长');
-      if(!v){add(s.state==='redo'?'需要重做':'尚未采用版本');return}
+      if(!s.seconds||!present(s.title))add(text('请补镜头名与正整数时长','Add a shot name and a positive integer duration'));
+      if(!v){add(s.state==='redo'?text('需要重做','Needs rework'):text('尚未采用版本','No version selected'));return}
       const name=v.file.trim().normalize().toLowerCase();
-      if(!usable(v)||files.has(name))add('文件名无效或重复，请给出唯一交接名');
+      if(!usable(v)||files.has(name))add(text('文件名无效或重复，请给出唯一交接名','Invalid or duplicate filename; provide a unique handoff name'));
       const prior=p.anchor?p.anchor.items.find(x=>x.shotId===s.id)?.versionId:
         [...p.history].reverse().find(e=>e.shotId===s.id&&e.to&&e.to!==v.id)?.to;
       if(prior&&prior!==v.id&&s.versions.find(x=>x.id===prior)?.file.trim().normalize().toLowerCase()===name)
-        add('新旧版本使用同一交接名，请修订并给新版本唯一文件名');
+        add(text('新旧版本使用同一交接名，请修订并给新版本唯一文件名','Old and new versions use the same handoff name; revise it and give the new version a unique filename'));
       files.add(name);
       const words=[s.title,v.file,v.model];
       if(include)words.push(v.prompt,v.negative);
-      if(!words.every(safeText)||!safeReason(reason(p,s)))add('交接字段疑似含链接、路径或凭据，请移除或关闭附带指令');
-      if(!v.refs.length)add('缺少来源。自制素材也需登记来源与署名要求');
+      if(!words.every(safeText)||!safeReason(reason(p,s)))add(text('交接字段疑似含链接、路径或凭据，请移除或关闭附带指令','Handoff fields may contain a link, path, or credential. Remove it or turn off included prompts'));
+      if(!v.refs.length)add(text('缺少来源。自制素材也需登记来源与署名要求','Missing source. Original material still needs a source and credit requirement'));
       for(const ref of v.refs) {
         const a=getAsset(p,ref);
-        if(!a||!a.reviewed||![a.label,a.source,a.credit].every(present))add((a?.label||ref)+' · 来源或署名待核对');
-        else if(![a.source,a.credit,a.label].every(safeText))add('素材公开字段疑似含私有数据');
+        if(!a||!a.reviewed||![a.label,a.source,a.credit].every(present))add((a?.label||ref)+' · '+text('来源或署名待核对','Source or credit needs review'));
+        else if(![a.source,a.credit,a.label].every(safeText))add(text('素材公开字段疑似含私有数据','Public source fields may contain private data'));
       }
     });
     return alerts;

@@ -174,7 +174,6 @@ pre{font:13px/1.7 ui-monospace,monospace;max-height:42vh;overflow:auto;overflow-
   .brand{font-size:18px}.brand svg{height:30px;width:30px}.brand b{display:inline;font-size:15px}
   #tools{width:100%;justify-content:space-between;gap:0}
   #tools button{padding:8px;gap:5px}
-  #saved{position:absolute;right:16px;top:17px;margin:0;padding:0;border:0}
   .heading{align-items:stretch;flex-direction:column;margin:17px 0 14px;gap:14px}
   nav button{flex:1;padding:8px 4px;font-size:13px;gap:5px}
   .shotHead{margin-bottom:14px;gap:11px}.shotHead h2{font-size:21px}.shotHead .actions{width:100%}
@@ -300,3 +299,34 @@ dialog .dmain{min-width:0}
 /* Round 21 visible S02 evidence strip */
 .cutEvidence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;padding:14px;border:1px solid #b7c7a3;border-radius:12px;background:#f4f8e9}.cutEvidence>div{display:grid;gap:5px;padding:10px 12px;background:#fff;border-radius:8px}.cutEvidence small{color:#466b51;font:700 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em}.cutEvidence strong{font-size:14px}.cutEvidence span{font-size:20px}.cutEvidence em{font-style:normal;font-size:12px;color:#5a665c}.cutEvidence .creditsDelta span{color:#9b3f37;text-decoration:line-through}.cutEvidence .creditsDelta b{color:#2d714d}
 @media(max-width:680px){.cutEvidence{grid-template-columns:1fr;gap:8px;padding:10px}.cutEvidence span{font-size:18px}}
+#language{background:transparent;border:1px solid var(--line);font-size:13px;padding:6px 10px;min-height:34px}
+#language:hover{background:#ecf2f0}
+
+.site{justify-content:flex-start}
+#saved{margin-left:auto;margin-right:0;padding-right:14px}
+html[lang=en] .actions{flex-wrap:wrap}
+html[lang=en] .brand span{display:none}
+html[lang=en] .brand b{display:inline}
+@media(max-width:960px){
+  .site{flex-wrap:wrap;gap:7px;padding:10px 0}
+  #saved{position:static;border:0;padding:0;gap:4px}
+  #tools{width:100%;justify-content:space-between}
+}
+@media(max-width:640px){
+  #tools{gap:4px}
+  #tools .ic{display:none}
+  #tools button{padding:8px 6px;font-size:12px}
+  #tools .primary{margin:0}
+  #language{padding:5px 8px}
+  .brand{gap:6px}
+}
+@media(max-width:440px){
+  html[lang=zh-CN] .brand b{display:none}
+  #saved{font-size:11px}
+  #saved span{max-width:48px;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:380px){
+  html[lang=en] .sideActions [data-act="tasks"]{white-space:nowrap;padding:7px 2px}
+  html[lang=en] .sideActions [data-act="tasks"] .ic{display:none}
+  html[lang=en] .seq .link{padding:7px 4px}
+}
