@@ -1,10 +1,10 @@
 # 帧笺 FrameLog · 0.2.0
 
-**第二个镜头换了，片尾该删掉谁？**　[English guide](README.en.md)
+**第二个镜头换了，片尾该删掉谁？**　[English README](README.en.md)
 
 选中 S02 桥面，从 A 换到 B。水面参考仍然来自甲，桥的参考从乙换成丙。确认采用后打开交接清单，看看谁还在片尾。
 
-**[在镜头台试换一版 →](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)**
+**[在镜头台试换一版 →](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)** · **[English studio →](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en)**
 
 ![第二镜换版与片尾署名交接](docs/cut-credits-zh.png)
 
