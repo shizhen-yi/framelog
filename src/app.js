@@ -114,7 +114,7 @@ function status() {
   $('saved').innerHTML=`<i class="dot ${error?'danger':dirty?'pending':''}"></i>${msg}<span>r${p.revision}</span>`;
   $('notice').innerHTML=error?`<div class="alert"><strong>${tr("当前改动尚未写入","Changes have not been saved")}</strong><span>${esc(message(error))}</span>${btn('retry',tr("重试","Retry"))}${btn('fork',tr("另存副本","Save a copy"))}${btn('emergency',tr("应急备份","Emergency backup"),'down')}${btn('reload',tr("重新载入","Reload"))}</div>`:
     remote?`<div class="alert">${tr("其他窗口已更新此项目，请载入最新记录或另存当前副本。","This project changed in another window. Load the latest version or save a copy.")}${btn('reload',tr("载入最新","Load latest"))}${btn('fork',tr("另存副本","Save a copy"))}</div>`:
-    location.protocol==='file:'?`<p class="file-note">${tr("本地文件模式 · 不同路径可能无法续做，请定期下载 JSON 备份。推荐通过静态服务启动。","Local file mode. Moving this page may hide your projects. Download JSON backups regularly or serve the folder locally.")}</p>`:'';
+    location.protocol==='file:'?`<div class="file-note">${tr("本地文件 · 项目按文件夹路径分组。移动或改名前请先备份 JSON。","Local file · Projects follow this folder path. Back up JSON before moving or renaming it.")} ${btn('earlier',tr("找回早期记录","Recover earlier saves"),'','link')}</div>`:'';
 }
 function changed() {
   p.revision++;p.updatedAt=F.now();dirty=true;
@@ -419,6 +419,38 @@ async function projects() {
         ${btn('deleteSlot',tr("删除","Delete"),'','link red',r.slot)}</div></div>`;
     }).join('')}`,'',null,true);
 }
+function reviewEarlier(){
+  if(location.protocol!=='file:')return;
+  const title=tr("早期本地文件存档","Earlier local saves");
+  modal(title,`<p>${tr("这个浏览器早期的共享列表可能含有其他文件夹的项目。只在自己的设备上查看。这里只能下载私用备份，不会迁移或删除旧项目。","The earlier list may include projects from other folders in this browser. Review it only on your own device. You can download private backups here. No projects will be moved or deleted.")}</p>`,
+    tr("查看早期列表","Review earlier saves"),async()=>{
+      const rows=await Shelf.earlier();
+      const copies=[];
+      const html=rows.flatMap(row=>['current','previous'].map(kind=>{
+        const project=row?.[kind];
+        if(!project)return '';
+        try{F.validate(project)}catch{
+          return `<p class="warn">${tr("一份存档无法读取，请用原版本核对。","A save could not be read. Check it in the original version.")}</p>`;
+        }
+        const label=kind==='current'?tr("当前记录","Last save"):tr("上一快照","Previous snapshot");
+        const key=String(copies.push(project)-1);
+        return `<div class="slot"><div class="grow"><strong>${esc(project.title||tr("未命名","Untitled"))}</strong>
+          <p>${label} · r${esc(project.revision)} · ${ts(project.updatedAt)}</p></div>
+          ${btn('earlierBackup',tr("下载私用 JSON","Download private JSON"),'down','',key)}</div>`;
+      })).join('');
+      const help=html?tr("JSON 包含草稿和私有引用，仅供本人使用。下载后关闭此窗口，从顶部导入，再重连媒体。","Keep JSON private. It includes drafts and private references. After downloading, close this dialog, use Import in the toolbar and reconnect your media."):
+        tr("在这个浏览器里没有找到早期存档。","No earlier saves found in this browser.");
+      modal(title,`<p>${help}</p>`+html,'',null,true);
+      for(const button of dlg.querySelectorAll('[data-act="earlierBackup"]')){
+        const item=copies[Number(button.dataset.key)];
+        button.onclick=()=>{
+          download('earlier-'+item.id.slice(-8)+'-r'+item.revision+'.json',F.backup(item),'application/json');
+        };
+      }
+      dlg.querySelector('button').focus();
+      return false;
+    });
+}
 function previewImport(x,old=false,recovery=false) {
   F.validate(x);
   modal(recovery?tr("恢复上一快照","Recover previous snapshot"):tr("导入预览","Import preview"),`<h3>${esc(x.title)}</h3>
@@ -440,12 +472,18 @@ $('importFile').onchange=async e=>{
 // A file attachment is a separate, atomic save. Never copy bytes into JSON.
 const M=LocalMedia;
 let pending=null,probeId=0,readerURL='',remote=false;
-const updates=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('framelog-v2-local'):null;
+let updates;
+async function connect(){
+  db=await Shelf.open();
+  if(typeof BroadcastChannel==='undefined')return;
+  const local=location.protocol==='file:';
+  updates=new BroadcastChannel(local?db.name:'framelog-v2-local');
+  updates.onmessage=e=>{
+    if(e.data.slot!==slot||e.data.stamp===stamp||!db||!p)return;
+    checkLatest().catch(()=>{});
+  };
+}
 const broadcast=()=>updates?.postMessage({slot,stamp});
-if(updates)updates.onmessage=e=>{
-  if(e.data.slot!==slot||e.data.stamp===stamp||!db||!p)return;
-  checkLatest().catch(()=>{});
-};
 async function checkLatest(){
   if(!db||!stamp)return true;
   const before=stamp,local=slot;
@@ -642,12 +680,13 @@ document.addEventListener('click',async e=>{
         }break;
       case 'missing':missingPanel();break;
       case 'projects':await projects();break;
+      case 'earlier':reviewEarlier();break;
       case 'new':editProject(true);break;
       case 'demo':await newCopy(F.demo(language));close(true);break;
       case 'practice':await newCopy(F.practice(language));close(true);break;
       case 'fork':{
         if(saving)await saving;
-        if(!db)db=await Shelf.open();
+        if(!db)await connect();
         const copy=F.clone(p);
         copy.title=(copy.title.slice(0,142)+tr(" · 副本"," · Copy"));
         copy.revision++;copy.updatedAt=F.now();
@@ -666,7 +705,7 @@ document.addEventListener('click',async e=>{
         else await projects();
         break;
       case 'retry':
-        if(!db)db=await Shelf.open();
+        if(!db)await connect();
         error='';dirty=true;await flush();break;
       case 'reload':
         F.need(db,tr("暂时无法打开本机存储，请先保留应急备份","Local storage is temporarily unavailable. keep an emergency backup first"));
@@ -746,7 +785,7 @@ document.addEventListener('click',async e=>{
 async function start(){
   clearTimeout(timer);
   try{
-    if(!db)db=await Shelf.open();
+    if(!db)await connect();
     const {items,last}=await Shelf.list(db);
     const r=items.find(r=>r.slot===last)||items[0];
     if(!r){await newCopy(F.demo(language));return}

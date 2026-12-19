@@ -28,6 +28,10 @@ python3 -m http.server 8717 --bind 127.0.0.1
 
 No app dependencies, accounts, API keys or generation services are required. Use the same host, port and browser to resume work. This release uses its own IndexedDB database. Bring earlier work across via JSON.
 
+**Opening a local file directly?** FrameLog groups projects by folder path in this browser. Back up JSON before moving or renaming a folder. This helps keep copies apart. It provides no access control. Browser support for saving local files varies.
+
+If the update opened a fresh example, choose **Recover earlier saves → Review earlier saves** on your own device. The earlier list can include projects from other folders. Download the private JSON you want, close the dialog and choose **Import**. Relink media after importing. Earlier saves stay in place. When serving the app, projects still follow the browser origin. Use a different port for a separate workspace.
+
 On a first visit, `?lang=en` opens **A River Day**. Returning visitors see their saved project. For a fresh example, choose **Projects → Open sample copy**. Switching languages leaves your titles, files, prompts, notes, reasons and credits intact.
 
 ![The English desk with Take A selected, Take B available and the credit change underneath](docs/workspace-en.png)

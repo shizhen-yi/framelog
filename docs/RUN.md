@@ -22,11 +22,16 @@ Use Node.js 22+ for unit tests. Browser tests expect an existing Playwright inst
 
 ```sh
 node --test tests/unit.cjs tests/locale.cjs
+node tests/folders.cjs
 mkdir -p ../work/qa
 FRAMELOG_EVIDENCE=../work/qa node tests/browser.cjs chromium
 FRAMELOG_EVIDENCE=../work/qa node tests/browser.cjs webkit
 python3 tests/check_exports.py ../work/qa
 ```
+
+在 Chromium 空白环境中，`tests/folders.cjs` 用两份本地文件测试目录分组、同目录跨标签冲突提醒和旧存档找回。它建立一份虚构的早期存档，确认查看后才出现旧项目名，下载的 JSON 必须与原记录一致。
+
+The Chromium folder test uses a new context with two local copies. It checks folder separation, same-folder tab conflicts, the empty legacy list, and a fictional earlier save. The earlier title must stay hidden until confirmation, and the private backup must match the original record.
 
 Use a fresh evidence directory. The browser suites exercise project creation, backup, imports, storage failures, two-window conflicts and the reader. They verify actual video playback with VP9 WebM in Chromium and H.264 MP4 in WebKit. An engine without those decoders can fail the playback test. Python 3 independently checks CSV and Markdown exports. Exported HTML is reopened directly with JavaScript disabled in a separate offline context.
 

@@ -2,9 +2,20 @@
    take place within one read/write transaction, including the previous copy. */
 window.Shelf = (() => {
   'use strict';
-  function open() {
+  const shared='framelog-local-v2';
+  async function databaseName() {
+    if(location.protocol!=='file:')return shared;
+    // The URL identifies a folder in this browser, including neither language
+    // nor fragment. Do not include the machine's path in a storage label.
+    const folder=new URL('.',location.href).href;
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(folder));
+    const id=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+    return shared+'-folder-'+id;
+  }
+  async function open() {
+    const name=await databaseName();
     return new Promise((resolve,reject)=>{
-      const r=indexedDB.open('framelog-local-v2',1);
+      const r=indexedDB.open(name,1);
       r.onupgradeneeded=()=>{
         r.result.createObjectStore('records',{keyPath:'slot'});
         r.result.createObjectStore('prefs');
@@ -13,6 +24,27 @@ window.Shelf = (() => {
       r.onblocked=()=>reject(new Error('存储被其他窗口占用'));
       r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();resolve(r.result)};
     });
+  }
+  // Called only after the user explicitly chooses to review the old file store.
+  // Abort a first-time upgrade instead of leaving an empty legacy database.
+  async function earlier() {
+    if(location.protocol!=='file:')return [];
+    const old=await new Promise((resolve,reject)=>{
+      const r=indexedDB.open(shared);
+      r.onupgradeneeded=()=>{r.transaction.abort();resolve(null)};
+      r.onerror=()=>reject(r.error);
+      r.onblocked=()=>reject(new Error('存储被其他窗口占用'));
+      r.onsuccess=()=>resolve(r.result);
+    });
+    if(!old)return [];
+    try{
+      return await new Promise((resolve,reject)=>{
+        const t=old.transaction('records','readonly');
+        const rows=t.objectStore('records').getAll();
+        t.oncomplete=()=>resolve(rows.result);
+        t.onabort=()=>reject(t.error);
+      });
+    }finally{old.close()}
   }
   function transaction(db,mode,fn) {
     return new Promise((resolve,reject)=>{
@@ -77,5 +109,5 @@ window.Shelf = (() => {
       const r=prefs.get([slot,key]);r.onsuccess=()=>set(r.result);
     });
   }
-  return {open,list,write,activate,erase,cached};
+  return {open,earlier,list,write,activate,erase,cached};
 })();
