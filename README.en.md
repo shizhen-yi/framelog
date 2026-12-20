@@ -1,12 +1,21 @@
-# FrameLog · 0.2.0
+# FrameLog · 0.3.0
 
-**Swap the bridge shot. Who leaves the credits?**　[简体中文](README.md)
+**Can you drop a credit after replacing the bridge shot?**　[简体中文](README.md)
 
-Try a 12-second cut. On the bridge shot, select **Take B** and write why. Then open **Handoff**. The water reference stays in the credits, the old bridge contributor drops out, and the replacement gets credit.
+[Try three cuts of a 12-second film](https://shizhen-yi.github.io/shizhen-yi/framelog/credits.html) · [Open the studio](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en) · [Download the offline kit](https://github.com/shizhen-yi/framelog/releases/tag/v0.3.0)
 
-**[Edit the bridge shot →](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en)**　[Compare the two cuts in the read-only handoff](https://shizhen-yi.github.io/shizhen-yi/framelog/en.html)
+The new bridge removes B’s credit. Choose **Reuse in S03**. The landing now uses the old bridge reference, so both B and C belong in the end credits. The film and its contributors are fictional.
 
-![The changed shot and its credit handoff](docs/cut-credits-en.png)
+![Three river shots and their credit lines](docs/river-cuts.png)
+
+## Check your own edit
+
+1. When the editor receives a cut, open **Handoff → Save baseline**. In the sample, do this before changing S02.
+2. Select Take B on S02, give a reason and open **Handoff** again. Expand **Still needed** to see the water reference in S01 and S02. On a fresh sample, **Added**, **Removed** and **Still needed** show 1, 1 and 2.
+3. Choose **Save credit check JSON**. Open the file before sharing. It includes real source and credit text. Shot numbers follow the current order. Files such as `S02-B.ref` are aliases. The check excludes filenames, prompts, media, private notes and unrelated takes.
+4. For a second check, extract [Cut Credits](https://github.com/shizhen-yi/agent-field-checks/releases/download/v1.5.0/cut-credits.zip) and place `cut-credits.json` beside `SKILL.md`. Run `python3 scripts/check.py cut-credits.json`. Compare `credit_delta` with the studio.
+
+Without a complete, shareable baseline, the checker file is `current-credits.json`. Run the command with that filename. It checks the current cut and returns a null delta. The editor’s per-shot history may still show changes. The private project backup is a different file. [How the two formats work](docs/RUN.md#credit-check).
 
 FrameLog keeps rejected takes and private notes in the creator's browser. An editor receives one offline page with approved filenames, cut times, reasons for changes and exact credit lines. Video files are sent separately. The English walkthrough lets you compare both cuts.
 
@@ -68,7 +77,7 @@ Limits per project are 4 MiB of metadata, 120 shots, 60 versions per shot, 500 s
 ## Verification
 
 ```sh
-node --test tests/unit.cjs tests/locale.cjs
+node --test tests/unit.cjs tests/locale.cjs tests/credits.cjs
 node tests/browser.cjs chromium
 node tests/browser.cjs webkit
 ```

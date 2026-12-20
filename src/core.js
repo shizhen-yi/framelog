@@ -1,4 +1,4 @@
-/* FrameLog 0.2 — browser and Node share the same domain rules. */
+/* FrameLog 0.3 — browser and Node share the same domain rules. */
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined') module.exports = api;
@@ -347,6 +347,82 @@
   }
 
 
+  // Only exact placeholders count. A note or an actual name can contain "pending".
+  function signed(a) {
+    const placeholder=/^(?:(?:source|credit|attribution|license)\s+(?:pending|tbd|unknown)|(?:pending|tbd)\s+(?:source|credit|attribution|license)|pending|tbd|to be confirmed|(?:来源|署名|授权)?待(?:定|补|核对|确认|填写|核实))$/i;
+    return a && a.reviewed && [a.label,a.source,a.credit].every(present)
+      && ![a.source,a.credit].some(t=>placeholder.test(t.trim()));
+  }
+
+  // A per-shot "last different take" can describe a cut that never existed.
+  // Send a baseline only for a complete, shareable, pinned selection.
+  function cutCredits(p) {
+    validate(p);
+    const warnings=issues(p);
+    need(!warnings.length,warnings.join('\n'));
+    const prior=new Map((p.anchor?.items||[]).map(x=>[x.shotId,x.versionId]));
+    const assets=new Map(p.assets.map(a=>[a.id,a]));
+    const publicLine=a=>signed(a)&&[a.source,a.credit].every(safeText);
+    let scope=!p.anchor?'current':prior.size!==p.shots.length?'partial':'pinned';
+    if(scope==='pinned'&&p.shots.some(s=>{
+      const old=s.versions.find(v=>v.id===prior.get(s.id));
+      return !old.refs.length || old.refs.some(id=>!publicLine(assets.get(id)));
+    })) scope='unavailable';
+
+    const packet={assets:[],shots:[],selected:{}};
+    if(scope==='pinned')packet.baseline={};
+    const aliases=new Map();
+    function reference(key) {
+      if(!aliases.has(key)){
+        const a=assets.get(key);
+        need(publicLine(a),'Check public credits');
+        const id='R'+String(aliases.size+1).padStart(2,'0');
+        aliases.set(key,id);
+        packet.assets.push({id,label:id,source:a.source.trim(),credit:a.credit.trim(),reviewed:true});
+      }
+      return aliases.get(key);
+    }
+    p.shots.forEach((s,i)=>{
+      const id=no(i),versions=[];
+      s.versions.forEach((v,index)=>{
+        const chosen=v.id===s.selectedVersionId;
+        const pinned=scope==='pinned'&&v.id===prior.get(s.id);
+        if(!chosen&&!pinned)return;
+        const alias=id+'-'+letter(index);
+        versions.push({id:alias,file:alias+'.ref',revision:index+1,assets:v.refs.map(reference)});
+        if(chosen)packet.selected[id]=alias;
+        if(pinned)packet.baseline[id]=alias;
+      });
+      packet.shots.push({id,title:id,versions});
+    });
+    return {packet,scope};
+  }
+
+
+  // Group exact public credit lines, even when several asset IDs share them.
+  function creditGroups(packet) {
+    const byId=new Map(packet.assets.map(a=>[a.id,a]));
+    function collect(picks) {
+      const rows=new Map();
+      for(const shot of packet.shots) {
+        const chosen=shot.versions.find(v=>v.id===picks[shot.id]);
+        for(const id of chosen.assets) {
+          const {source,credit}=byId.get(id), key=JSON.stringify([source,credit]);
+          if(!rows.has(key))rows.set(key,{source,credit,shots:[]});
+          const entry=rows.get(key);
+          if(!entry.shots.includes(shot.id))entry.shots.push(shot.id);
+        }
+      }
+      return rows;
+    }
+    const active=collect(packet.selected);
+    if(!packet.baseline)return {current:[...active.values()]};
+    const old=collect(packet.baseline);
+    const match=(a,b,keep)=>[...a].filter(([key])=>b.has(key)===keep).map(([,v])=>v);
+    return {added:match(active,old,false),removed:match(old,active,false),retained:match(active,old,true)};
+  }
+
+
   function issues(p,include=false,lang='zh') {
     const en=lang==='en';
     const text=(zh,english)=>en?english:zh;
@@ -372,7 +448,7 @@
       if(!v.refs.length)add(text('缺少来源。自制素材也需登记来源与署名要求','Missing source. Original material still needs a source and credit requirement'));
       for(const ref of v.refs) {
         const a=getAsset(p,ref);
-        if(!a||!a.reviewed||![a.label,a.source,a.credit].every(present))add((a?.label||ref)+' · '+text('来源或署名待核对','Source or credit needs review'));
+        if(!signed(a))add((a?.label||ref)+' · '+text('来源或署名待核对','Source or credit needs review'));
         else if(![a.source,a.credit,a.label].every(safeText))add(text('素材公开字段疑似含私有数据','Public source fields may contain private data'));
       }
     });
@@ -418,5 +494,5 @@
     return {info,csv:'\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n',md:body.join('\n')+'\n'};
   }
   return {pin,link,brief,TYPES,MAX_FILE,id,now,clone,no,letter,need,usable,present,MAX_BYTES,asset,shot,draft,project,selected,getAsset,label,
-    reason,total,uses,lines,difference,choose,removeAsset,demo,practice,validate,parse,backup,issues,handoff};
+    reason,total,uses,lines,difference,choose,removeAsset,demo,practice,validate,parse,backup,issues,handoff,cutCredits,creditGroups};
 });

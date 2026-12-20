@@ -21,7 +21,7 @@ The handoff dialog exposes a `中文 / English` selector. Switching it rebuilds 
 Use Node.js 22+ for unit tests. Browser tests expect an existing Playwright installation with its engines. Set `NODE_PATH` to the directory containing the Playwright module if needed. Optional `PW_CHROMIUM` and `PW_WEBKIT` point to compatible executable files. Tested with Playwright 1.62.1. The test harness starts an ephemeral loopback-only server, uses fresh browser contexts, rejects nonlocal page requests and shuts down the server.
 
 ```sh
-node --test tests/unit.cjs tests/locale.cjs
+node --test tests/unit.cjs tests/locale.cjs tests/credits.cjs
 node tests/folders.cjs
 mkdir -p ../work/qa
 FRAMELOG_EVIDENCE=../work/qa node tests/browser.cjs chromium
@@ -51,3 +51,20 @@ Use a fresh evidence directory. The browser suites exercise project creation, ba
 ## 数据位置 / Data boundaries
 
 `src/core.js` handles project validation and the positive field list for handoff. `src/reader.js` builds a static, escaped document with embedded styling. `src/media.js` validates and decodes local media. `src/storage.js` stores snapshots and opt-in bytes under a separate local slot. No files are automatically uploaded. Clear a project from 项目 → 删除 after exporting a backup. Downloaded files must be managed separately.
+
+
+## Credit check
+
+Run `python3 scripts/check.py cut-credits.json` inside the extracted [Cut Credits Skill](https://github.com/shizhen-yi/agent-field-checks/tree/v1.5.0/skills/cut-credits) with the saved JSON next to `SKILL.md`. To reproduce the exercise offline, download [River Credits](../examples/credits.html) and open it in a browser. Change the cut and replace the JSON between runs.
+
+| Cut | Added | Removed | Retained |
+| --- | --- | --- | --- |
+| Original | — | — | A, B, D |
+| Swap S02 | C | B | A, D |
+| Reuse in S03 | C | — | A, B, D |
+
+The export uses a new set of aliases within each file. `S01` means the first shot in the current order. Take letters and positive revision numbers follow candidate order. The `.ref` names refer to these aliases, not playable files. Compare selected versions and optional baseline versions within one export. Identical source and credit pairs appear once even when multiple asset IDs use them.
+
+If no baseline was saved, the shot sets differ, or a baseline source is missing, unreviewed or unsuitable for sharing, FrameLog exports only the current selection. A current source still under review stops the whole handoff. Exact placeholders such as `source pending` and `credit pending` also stop it. The text checks are limited. Review every public line yourself. The export does not establish ownership, inspect the actual edit, or determine permission to distribute it.
+
+`current-credits.json` 和 `cut-credits.json` 都只能核对署名。每份文件单独编号，镜号以当前顺序为准，候选序号从 1 开始，后缀 `.ref` 表示代号。不同素材的来源和署名完全相同时合并为一项。旧版来源无法分享时只核对当前版。当前来源写着「来源待确认」或「署名待补」等明确占位文字，即使勾选了已核对也会暂停交接。文字检查覆盖有限，分享前仍需人工复核。

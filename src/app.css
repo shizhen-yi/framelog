@@ -330,3 +330,23 @@ html[lang=en] .brand b{display:inline}
   html[lang=en] .sideActions [data-act="tasks"] .ic{display:none}
   html[lang=en] .seq .link{padding:7px 4px}
 }
+
+/* A separate, prompt-free export for credit review. */
+.creditPanel{margin:10px 0 14px;background:#f1f6f0;color:var(--deep);border-left:4px solid var(--teal);padding:12px 14px;font-size:13px}
+.creditGroups{display:flex;gap:8px;align-items:flex-start;margin:10px 0}
+.creditGroups details{flex:1;min-width:0;background:white;border-radius:9px}
+.creditGroups summary{cursor:pointer;min-height:44px;padding:10px;font-weight:650}
+.creditGroups summary strong{background:#d6f0d8;float:right;border-radius:18px;min-width:25px;text-align:center}
+.creditGroups details[data-credits=removed] strong{background:#ffe5d3}
+.creditGroups summary:focus-visible{outline:3px solid var(--teal)}
+.creditGroups ul{margin:0;padding:0 10px 8px;list-style:none}
+.creditGroups li{padding:5px 0;border-top:1px solid var(--line)}
+.creditGroups small{display:block;font:12px/1.7 monospace}
+.creditExport{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.creditExport small{font-size:12px}
+.creditExport button{flex:none;min-height:44px}
+@media(max-width:650px){
+  .creditGroups,.creditExport{display:grid;grid-template-columns:minmax(0,1fr)}
+  .creditPanel{padding:10px}
+  .creditExport button{width:100%;white-space:normal}
+}

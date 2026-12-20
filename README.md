@@ -1,12 +1,21 @@
-# 帧笺 FrameLog · 0.2.0
+# 帧笺 FrameLog · 0.3.0
 
-**第二个镜头换了，片尾该删掉谁？**　[English README](README.en.md)
+**换掉桥的镜头，就能删掉乙的署名吗？**　[English README](README.en.md)
 
-选中 S02 桥面，从 A 换到 B。水面参考仍然来自甲，桥的参考从乙换成丙。确认采用后打开交接清单，看看谁还在片尾。
+[试试 12 秒短片的三种剪法](https://shizhen-yi.github.io/shizhen-yi/framelog/credits.html?lang=zh) · [打开镜头台](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=zh) · [下载离线工具包](https://github.com/shizhen-yi/framelog/releases/tag/v0.3.0)
 
-**[在镜头台试换一版 →](https://shizhen-yi.github.io/shizhen-yi/framelog/edit.html)** · **[English studio →](https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang=en)**
+第二镜换成丙提供的桥图，乙的名字从片尾消失。点一下「S03 复用」，第三镜又引用了旧图。这次乙和丙都得留。练习中的素材、短片和署名均为虚构。
 
-![第二镜换版与片尾署名交接](docs/cut-credits-zh.png)
+![河岸一日的三镜与署名](docs/river-cuts.png)
+
+## 核对自己的剪辑
+
+1. 剪辑收到清单后，打开「交接清单 → 设为下次交接基线」。试用示例时，请在换掉第二镜之前设置。
+2. 第二镜采用 B 版，填写理由，重新打开「交接清单」。在全新的示例里，新增 1 项、移除 1 项、仍需保留 2 项。展开「仍需保留」，甲的水面参考同时用于 S01 和 S02。
+3. 点「下载署名核对 JSON」。文件包含真实的来源和署名，分享前请检查。镜号按当前顺序，`S02-B.ref` 等是代号。原文件名、指令、媒体、私有备注和无关候选不写入核对文件。
+4. 需要独立复核时，解压 [Cut Credits](https://github.com/shizhen-yi/agent-field-checks/releases/download/v1.5.0/cut-credits.zip)，把 `cut-credits.json` 放在 `SKILL.md` 旁，运行 `python3 scripts/check.py cut-credits.json`。对照 `credit_delta` 的增、删、留三组结果。
+
+缺少完整且可分享的基线时，下载的文件名是 `current-credits.json`。用该文件名运行命令，只检查当前署名，差异为空值。编辑器里的逐镜历史仍可能显示变更。私用项目备份需单独保存。[了解两种文件的区别](docs/RUN.md#credit-check)。
 
 帧笺把 AI 视频的候选镜头、指令和来源留在创作者的浏览器里。剪辑师拿到独立网页，里面有采用文件名、替换原因和片尾署名。视频文件另行传递。[运行与复测](docs/RUN.md) · [只读样例源码](examples/river-handoff.html)
 
@@ -41,7 +50,7 @@ python3 -m http.server 8717 --bind 127.0.0.1
 1. **先留基线**　在“河岸一日”里点“交接清单 → 设为下次交接基线”。当剪辑者已收到某一批清单时使用。系统会保留那一批的采用指针、顺序、标题与时长。之后即使连换多版，也和那一批比较。尚未设基线时逐镜对比上一不同采用版本，页面会标明依据。
 2. **选版**　选 S02，点击“采用 B 版”，填理由。可取消、回切或标为需重做。Alt / Option + 左右键切镜，Alt / Option + 1–9 快速定位或打开采用确认。窄屏使用卡片上方的快捷条。保存成功后刷新，同一标签页会尝试回到上次镜头。
 3. **核对来源**　从“素材追溯”反查 R1。旧桥图仍关联 02A、03B，采用数为 0。水面参考仍用于两镜，片尾甲只出现一次。标为待核会阻止含此项的正式交接。
-4. **分开交付和备份**　下载只读网页、CSV 或 Markdown。交接窗口提供“中文 / English”语言入口，英文交接页只翻译界面标签，项目名、镜头名、文件名、理由、来源和署名保留原文。默认隐藏指令，勾选后仅附采用版指令和负向词。下载 JSON 供本人续做。交接完成并确认对方收到后，再更新基线。
+4. **分开交付和备份**　下载只读网页、CSV 或 Markdown。交接窗口提供“中文 / English”语言入口，英文交接页只翻译界面标签，项目名、镜头名、文件名、理由、来源和署名保留原文。默认隐藏指令，勾选后仅附采用版指令和负向词。下载私用 JSON 备份供本人续做。交接完成并确认对方收到后，再更新基线。
 
 英文只读样例：[river-handoff-en.html](examples/river-handoff-en.html)，可直接双击打开、打印或另存为 PDF。
 
@@ -70,13 +79,13 @@ python3 -m http.server 8717 --bind 127.0.0.1
 
 - 右上角“已存本机”表示 IndexedDB 写入已完成。输入约 180 毫秒合并写入。未提交弹窗、突然退出前的键入、清除浏览器数据均可能丢失。版本锁定后不可直接覆盖。
 - “项目 → 上一快照”把上次成功写入前的状态恢复为新副本，可能仅相差一次键入。“导入”校验后创建独立本机存档。两个窗口竞争写入时选择下载应急备份、另存副本或载入最新。不要在收到冲突提示后直接关闭。
-- JSON 是未加密的私人备份，含候选、草稿、私有引用和决定，不含媒体。引入媒体或交接基线后格式升级为 v2。可读[首轮 v1](examples/river.json) 与[旧六镜原型](examples/legacy-six.json)。旧原型指令、署名和选中项不可靠，需要重新核实。请保留原文件。
+- 私用 JSON 是未加密的项目备份，含候选、草稿、私有引用和决定，不含媒体。引入媒体或交接基线后格式升级为 v2。可读[首轮 v1](examples/river.json) 与[旧六镜原型](examples/legacy-six.json)。旧原型指令、署名和选中项不可靠，需要重新核实。请保留原文件。
 - 单项目最多 4 MiB 元数据、120 镜、每镜 60 版、500 条素材、1,200 条媒体关联和 2,500 次决定。浏览器可用存储另计。没有账号、联网生成、剪辑渲染或多人云协作。
 
 ## 测试与分发
 
 ```sh
-node --test tests/unit.cjs tests/locale.cjs
+node --test tests/unit.cjs tests/locale.cjs tests/credits.cjs
 node tests/browser.cjs chromium
 node tests/browser.cjs webkit
 ```

@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m+c4tJrMsr+wfEBXoLVaFRCKzG+KUNW8QwN1Mcy2u7w='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Can you drop the old bridge credit? · FrameLog</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Switch between three cuts of a fictional river film. See which shots still use the old bridge reference and check the credits locally.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/framelog/credits.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/framelog/credits.html">
+<meta property="og:title" content="Can you drop the old bridge credit? · FrameLog">
+<meta property="og:description" content="One cut removes a credit. Another brings it back. Trace the reference across three shots.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/river-cuts.png">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:image:alt" content="Three illustrated shots and a live end credit list">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three illustrated river shots alongside an end credit list">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/river-cuts.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#092520;--light:#f7f3db;--accent:#c8f699;--dim:#b6c5b7;--line:#3f5d51;--red:#ffb092}
+body{font:16px/1.45 system-ui,-apple-system,sans-serif;margin:0;color:var(--light);background:var(--base);overflow-wrap:anywhere}
+main{max-width:1160px;padding:0 36px 24px;margin:auto}
+a,button{font:inherit;color:inherit}
+a{text-underline-offset:.25em;color:var(--accent);text-decoration-thickness:1px}
+button{cursor:pointer;min-height:44px;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 15px;font-weight:620}
+a:hover,button:hover{color:white;border-color:var(--dim)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+header,footer,nav,.bar,.name{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{min-height:71px;border-bottom:1px solid var(--line)}
+header strong{font-size:22px;letter-spacing:-.04em}
+header span{color:var(--accent);margin-right:.4em}
+header button{font-size:14px;border:none;padding-right:0}
+small,.label,.id,figure span,.count{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.065em}
+.label,.count{color:var(--accent);text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(36px,5.2vw,62px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:13px 0 20px;text-wrap:balance}
+html[lang=zh-CN] h1{font-family:"Songti SC",serif;font-weight:650;line-height:1.15}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#031110;position:relative;padding:17px 7px;border-radius:6px}
+.strip:before,.strip:after{content:"";position:absolute;width:100%;height:6px;left:0;top:5px;background:repeating-linear-gradient(90deg,transparent 0 9px,#627869 9px 18px,transparent 18px 24px)}
+.strip:after{top:auto;bottom:5px}
+figure{position:relative}
+figure img{display:block;width:100%;aspect-ratio:800/340;object-fit:cover}
+figure span{position:absolute;left:5px;bottom:4px;background:#071815db;color:var(--light);padding:2px 7px}
+figure.changed{outline:2px solid var(--accent);outline-offset:-2px}
+figure.changed span{color:var(--base);background:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr .91fr;gap:5vw;padding:32px 0}
+nav{gap:6px;justify-content:start;margin-top:20px}
+nav button{font-size:14px;flex:auto;white-space:normal;padding:8px}
+button[aria-pressed=true],#save{color:var(--base);background:var(--accent);border-color:var(--accent)}
+nav button:hover,#save:hover{box-shadow:0 0 0 1px var(--light)}
+#reason{font-size:18px;line-height:1.5;color:var(--dim)}
+.roll{border-block:1px solid var(--line);padding:15px 0 5px;align-self:center}
+.roll .bar{margin-bottom:6px}
+.row{display:flex;align-items:center;gap:12px;border-top:1px solid #29463c;min-height:59px;padding:8px 0}
+.row span:first-child{border:1px solid currentColor;display:grid;place-items:center;border-radius:50%;width:32px;height:32px;flex-shrink:0}
+.row b{font-size:16px;font-weight:530}
+.row em{display:block;font-size:12px;color:var(--dim);font-style:normal}
+.row .id{margin-left:auto;text-align:right;letter-spacing:0;flex-shrink:0;font-size:12px}
+.row.off,.row.off em{color:var(--red)}
+.row.off b{text-decoration:line-through}
+.row.back,.row.new{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:18px 0;flex-wrap:wrap}
+footer .bar{flex-wrap:wrap}
+details{padding-top:16px;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--accent)}
+#steps,#note{font-size:14px;color:var(--dim);margin:14px 0}
+code{display:block;color:var(--light);padding:12px;background:#031614}
+@media(max-width:800px){
+ main{padding:0 20px 25px}
+ .grid{grid-template-columns:1fr;gap:18px;padding:20px 0}
+ h1{font-size:42px;margin:10px 0}
+ header{min-height:60px}
+ nav{margin-top:15px}
+ #reason{font-size:16px}
+ .roll{padding-top:11px}
+ .row{min-height:51px}
+}
+@media(max-width:500px){
+ main{padding:0 14px 14px}
+ h1{font-size:34px}
+ .strip{gap:4px;padding:12px 4px}
+ .strip:before,.strip:after{height:4px}
+ figure img{aspect-ratio:1.52}
+ figure span{font-size:10px;padding:1px 3px;bottom:1px;left:1px}
+ .label,.count{font-size:11px}
+ .grid{padding-top:16px}
+ nav button{flex:1;padding:6px 3px;font-size:13px}
+ .row{gap:7px}
+ .row b{font-size:14px}
+ .row .id{font-size:11px}
+ footer{font-size:14px}
+ footer .bar{width:100%;justify-content:space-between}
+ #save{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong><span aria-hidden="true">◩</span>FrameLog</strong><button type="button" id="lang">中文</button></header>
+<div class="grid">
+<section>
+<p class="label" id="film"></p>
+<h1 id="title">Can you drop the old bridge credit?</h1>
+<p aria-live="polite" id="reason"></p>
+<nav id="cuts"><button data-cut="0">Original</button><button data-cut="1">Swap S02</button><button data-cut="2">Reuse in S03</button></nav>
+</section>
+<section class="roll" aria-labelledby="rollTitle"><div class="bar"><h2 class="label" id="rollTitle"></h2><span class="count" id="count"></span></div><div id="lines"></div></section>
+</div>
+<div class="strip" id="strip"></div>
+<footer>
+<button type="button" id="save">Save JSON</button>
+<div class="bar"><a id="studio"></a><a id="feedback"></a></div>
+</footer>
+<details><summary id="how"></summary>
+<p id="steps"></p><code>python3 scripts/check.py cut-credits.json</code>
+<p><a id="kit" href="https://github.com/shizhen-yi/agent-field-checks/releases/download/v1.5.0/cut-credits.zip">cut-credits.zip ↗</a></p>
+</details>
+<p id="note"></p>
+</main>
+<script>
+/* FrameLog 0.3 — browser and Node share the same domain rules. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.Frame = api;
+})(globalThis, () => {
+  'use strict';
+  const MAX_BYTES = 4 * 1024 * 1024;
+  const id = prefix => prefix + '-' + Array.from(crypto.getRandomValues(new Uint32Array(4)), x => x.toString(16).padStart(8,'0')).join('');
+  const now = () => new Date().toISOString();
+  const clone = obj => JSON.parse(JSON.stringify(obj));
+  const no = n => 'S' + String(n+1).padStart(2,'0');
+  const letter = n => (n>=26 ? letter(Math.floor(n/26)-1) : '') + String.fromCharCode(65+n%26);
+  const need = (condition,msg) => { if(!condition) throw new Error(msg); };
+  const utf8 = s => new TextEncoder().encode(s).length;
+  const present = s => !!s.trim() && !/^(未回填|待粘贴外部结果链接|待补|待填写|占位|placeholder|none|null|undefined|未记录|未知|待确认|未填写|未提供|n\/a|-+)$/i.test(s.trim());
+  const safeText = s => !/(?:[a-z][\w+.-]*:\/\/|(?:^|\s)(?:[a-z]:[\\/]|~?\/|\.{1,2}\/)|[?&#](?:token|key|sign|auth|access_token)=|(?:bearer\s+|(?:token|secret|password|api[_-]?key)\s*[:=])|[\w.+-]+@[\w.-]+\.\w+)/i.test(s);
+  // Treat one spaced slash as a bilingual separator only inside a reason.
+  // Both clauses must independently pass the existing disclosure check.
+  function safeReason(value) {
+    if(safeText(value))return true;
+    const halves=value.split(' / ');
+    if(halves.length!==2||!halves.every(safeText))return false;
+    const [zh,en]=halves;
+    if(!/\p{Script=Han}[。！？]?$/u.test(zh))return false;
+    if(/[\\/\r\n]/.test(zh+en)||/\w\.\w/.test(en))return false;
+    return /^[A-Za-z][,.!?;:'() A-Za-z0-9-]*$/.test(en);
+  }
+  function usable(v) {
+    return present(v.file) && !/[<>:"/\\|?*#\x00-\x1f]/.test(v.file) &&
+      !/^\.+$/.test(v.file.trim()) && safeText(v.file);
+  }
+  function asset(label, source='', credit='', reviewed=false, priv='') {
+    const key=id('r');
+    return {id:key,group:key,label,source,credit,reviewed,priv};
+  }
+  function shot(title,seconds) {
+    return {id:id('s'),title,seconds,objective:'',framing:'',motion:'',audio:'',references:'',
+      prompt:'',negative:'',refs:[],versions:[],selectedVersionId:null,state:'draft',legacy:''};
+  }
+  function draft(s,copy) {
+    return {id:id('v'),shotId:s.id,file:copy?.file||'',priv:copy?.priv||'',model:copy?.model||'',
+      prompt:copy?copy.prompt:s.prompt,negative:copy?copy.negative:s.negative,refs:[...(copy?copy.refs:s.refs)],
+      parent:copy?.id||null,createdAt:now(),draft:true,legacy:''};
+  }
+  function project(title,titles,seconds) {
+    need(titles.length>0 && titles.length<=120,'请输入 1–120 个镜头，每行一镜');
+    need(Number.isInteger(seconds) && seconds>=titles.length && seconds<=86400,'总时长应为正整数，每镜至少 1 秒');
+    const time=now();
+    return {format:'framelog',schemaVersion:1,id:id('p'),revision:0,createdAt:time,updatedAt:time,
+      title,brief:'',target:seconds,example:false,assets:[],history:[],
+      shots:titles.map((name,i)=>shot(name,Math.floor(seconds/titles.length)+(i<seconds%titles.length?1:0)))};
+  }
+  const selected = s => s.versions.find(v=>v.id===s.selectedVersionId);
+  const getAsset = (p,key) => p.assets.find(a=>a.id===key);
+  const label = (s,v) => v?letter(s.versions.indexOf(v)):'—';
+  const reason = (p,s) => [...p.history].reverse().find(e=>e.shotId===s.id)?.reason||'';
+  const total = p=>p.shots.reduce((n,s)=>n+s.seconds,0);
+  function uses(p,ref) {
+    return p.shots.flatMap((s,i)=>s.versions.filter(v=>v.refs.includes(ref)).map(v=>({
+      shotId:s.id,versionId:v.id,caption:no(i)+' '+label(s,v),active:v.id===s.selectedVersionId
+    })));
+  }
+  function lines(p,change={}) {
+    const map=new Map();
+    p.shots.forEach((s,i)=>{
+      const v=change.shot===s?change.version:selected(s);
+      for(const ref of v?.refs||[]) {
+        const a=getAsset(p,ref);
+        const name=a.credit.trim(), source=a.source.trim();
+        const key=JSON.stringify([source,name]);
+        if(!map.has(key))map.set(key,{name,source,shots:[]});
+        const item=map.get(key);
+        if(!item.shots.includes(no(i)))item.shots.push(no(i));
+      }
+    });
+    return map;
+  }
+  function difference(p,s,v) {
+    const before=lines(p), after=lines(p,{shot:s,version:v});
+    const missing=(a,b)=>[...a].filter(([key])=>!b.has(key)).map(([,l])=>l.name||'待核对');
+    return {add:missing(after,before),remove:missing(before,after)};
+  }
+  function choose(p,s,key,why) {
+    need(p.shots.includes(s),'镜头不存在');
+    const v=s.versions.find(item=>item.id===key);
+    if(key!==null){
+      need(v && v.shotId===s.id,'候选不属于本镜');
+      need(usable(v),'请填写有效交接文件名，不含路径、链接或占位文字');
+      need(present(v.model)&&present(v.prompt),'请填写实际模型和版本指令');
+    }
+    if(s.selectedVersionId===key && (key||s.state==='redo'))return false;
+    need(present(why),'请写下这次决定的理由');
+    const delta=difference(p,s,v);
+    p.history.push({shotId:s.id,from:s.selectedVersionId,to:key,reason:why.trim(),at:now(),revision:p.revision+1,...delta});
+    s.selectedVersionId=key;
+    s.state=key?'ready':'redo';
+    if(v)v.draft=false;
+    return true;
+  }
+  function removeAsset(p,ref) {
+    need(!uses(p,ref).length&&!p.shots.some(s=>s.refs.includes(ref)),'此素材仍被镜头或历史候选引用，不能删除');
+    need(!p.links?.some(x=>x.target===ref),'素材有关联指纹，请保留该修订');
+    p.assets=p.assets.filter(a=>a.id!==ref);
+  }
+  function practice(lang='zh') {
+    const english=lang==='en';
+    const titles=english
+      ? ['Opening river','Bridge arrival','Close detail','Point-of-view turn','Motion match','Quiet ending']
+      : ['开场环境','人物入场','细节特写','视角切换','动作衔接','结尾留白'];
+    const p=project(english?'Six-shot practice':'六镜练习',titles,45);
+    for(const s of p.shots){
+      s.prompt=english?s.title+', duration '+s.seconds+' sec':s.title+'，时长 '+s.seconds+' 秒';
+      s.versions.push(draft(s),draft(s));
+    }
+    return p;
+  }
+
+  function demo(lang='zh') {
+    const english=lang==='en';
+    const p=project(english?'A River Day':'河岸一日',english?['River surface','Bridge','Landing']:['江面','桥面','靠岸'],12);
+    p.example=true;
+    p.brief=english?'Follow the river from morning mist to the ferry landing, with one bridge take revised for a cleaner cut.':'沿河而行，从晨雾中的江面到暮色里的码头。';
+    const sourceRows=english
+      ? [['Water reference','Morning Light Group','Contributor A (甲)'],
+        ['Old bridge image','Bridge Shadow Group','Contributor B (乙)'],
+        ['New bridge image','Far Mountain Group','Contributor C (丙)'],
+        ['Shore reference','Ferry Crossing Group','Contributor D (丁)']
+      ]
+      : [['水面参考','晨光组','甲'],['旧桥图','桥影组','乙'],['新桥图','远山组','丙'],['岸边参考','渡口组','丁']
+      ];
+    p.assets=sourceRows.map(([a,b,c],i)=>({...asset(a,b,c,true),id:'R'+i,group:'R'+i}));
+    const data=english
+      ? [
+        [4,'Morning mist lifts as light reaches the river surface.','Wide shot','Straight push','Push across the river','High overhead view',[0],[0],'A straight push works better for the opening'],
+        [5,'A boat crosses under the bridge. Keep the water continuous with the previous shot.','Wide shot','Lateral move','Move across the bridge','Locked camera on the boat',[0,1],[0,2],'The bridge stays clear and the water matches the previous shot'],
+        [3,'The small boat reaches the shore and comes to a complete stop.','Medium shot','Follow','Follow the landing','Wide landing view',[3],[1,3],'The landing action is complete']
+      ]
+      : [
+        [4,'薄雾初散，日光落在江面。','远景','平推','平推江面','高位俯视',[0],[0],'平推更适合开场'],
+        [5,'船从桥下经过，保持水面与上个镜头连续。','全景','横移','横移过桥','固定机位等船',[0,1],[0,2],'桥身轮廓清晰，水面衔接自然'],
+        [3,'暮色里小船抵达岸边，慢慢停稳。','中景','跟随','跟随靠岸','远景靠岸',[3],[1,3],'靠岸动作完整']
+      ];
+    p.shots.forEach((s,i)=>{
+      const [seconds,objective,framing,motion,a,b,ra,rb,why]=data[i];
+      Object.assign(s,{seconds,objective,framing,motion,prompt:a,refs:ra.map(n=>'R'+n),audio:english?'River and wind ambience':'江水与风声',negative:english?'Avoid camera shake':'避免画面抖动'});
+      s.versions=[a,b].map((prompt,j)=>({...draft(s),file:'0'+(i+1)+(j?'b':'a')+'.mp4',model:english?(j?'Model B (乙)':'Model A (甲)'):(j?'模型乙':'模型甲'),prompt,refs:(j?rb:ra).map(n=>'R'+n),draft:false}));
+      choose(p,s,s.versions[0].id,why);
+    });
+    p.revision=1;
+    return p;
+  }
+
+  // Validate the same shape before a local commit and before accepting a backup.
+  function obj(x,keys) {
+    need(x && typeof x==='object' && !Array.isArray(x),'记录格式错误');
+    const fields=keys.split(' ');
+    need(Object.keys(x).length===fields.length&&fields.every(k=>Object.hasOwn(x,k)),'字段不完整或含未知字段');
+  }
+  function list(arr,max) { need(Array.isArray(arr)&&arr.length<=max,'列表无效或超过数量上限 '+max); }
+  function str(x,n=6000) { need(typeof x==='string'&&x.length<=n&&!x.includes('\0'),'文本类型或长度无效'); }
+  const keyOK=k=>typeof k==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(k);
+  function validate(p) {
+    need(p?.format==='framelog' && [1,2].includes(p.schemaVersion),'备份版本不支持，请用原版本打开');
+    obj(p,'format schemaVersion id revision createdAt updatedAt title brief target example assets history shots'+(p.schemaVersion===2?' links anchor':''));
+    const keys=new Set();
+    function unique(k){need(keyOK(k)&&!keys.has(k),'ID 重复或无效');keys.add(k);}
+    const bool=b=>need(typeof b==='boolean','状态格式无效');
+    const date=t=>{str(t,40);need(Number.isFinite(Date.parse(t)),'日期无效')};
+    const seconds=t=>need(Number.isInteger(t)&&t>=0&&t<=86400,'时长须为 0–86400 秒的整数');
+    unique(p.id);str(p.title,150);str(p.brief);seconds(p.target);date(p.createdAt);date(p.updatedAt);bool(p.example);
+    need(Number.isSafeInteger(p.revision)&&p.revision>=0&&p.revision<1e12,'修订号无效');
+    list(p.assets,500);list(p.history,2500);list(p.shots,120);need(p.shots.length,'缺少镜头');
+    const refs=new Set(),shotMap=new Map(),picked=new Map();
+    for(const a of p.assets) {
+      obj(a,'id group label source credit reviewed priv');unique(a.id);refs.add(a.id);
+      need(keyOK(a.group),'素材组无效');bool(a.reviewed);
+      str(a.label,150);str(a.source,300);str(a.credit,300);str(a.priv);
+    }
+    const checkRefs=arr=>{
+      list(arr,100);
+      need(arr.every(ref=>refs.has(ref))&&new Set(arr).size===arr.length,'素材引用丢失或重复');
+    };
+    for(const s of p.shots) {
+      obj(s,'id title seconds objective framing motion audio references prompt negative refs versions selectedVersionId state legacy');
+      unique(s.id);seconds(s.seconds);str(s.title,150);
+      for(const k of ['objective','framing','motion','audio','references','prompt','negative','legacy']) str(s[k]);
+      need(['ready','draft','redo'].includes(s.state),'镜头状态无效');
+      checkRefs(s.refs);list(s.versions,60);
+      const locked=new Set();
+      for(const v of s.versions){
+        obj(v,'id shotId file priv model prompt negative refs parent createdAt draft legacy');
+        unique(v.id);need(v.shotId===s.id,'候选归属错误');date(v.createdAt);bool(v.draft);
+        str(v.file,200);str(v.model,150);
+        for(const k of ['priv','prompt','negative','legacy'])str(v[k]);
+        checkRefs(v.refs);need(v.parent===null||locked.has(v.parent),'候选的上版引用无效');
+        if(!v.draft){need(usable(v)&&present(v.model)&&present(v.prompt),'已锁定候选缺少有效结果、模型或指令');locked.add(v.id)}
+      }
+      need((s.selectedVersionId===null&&s.state!=='ready')||(locked.has(s.selectedVersionId)&&s.state==='ready'),'选中项缺失或状态冲突');
+      shotMap.set(s.id,locked);picked.set(s.id,null);
+    }
+    for(const e of p.history) {
+      obj(e,'shotId from to reason at revision add remove');
+      need(Number.isSafeInteger(e.revision)&&e.revision>0,'历史修订号无效');
+      need(shotMap.has(e.shotId)&&picked.get(e.shotId)===e.from&&(e.to===null||shotMap.get(e.shotId).has(e.to)),'采用记录不连续或跨镜头');
+      str(e.reason);need(present(e.reason),'记录缺少决定理由');date(e.at);
+      for(const a of [e.add,e.remove]){list(a,100);a.forEach(s=>str(s,300))}
+      picked.set(e.shotId,e.to);
+    }
+    for(const s of p.shots)need(s.selectedVersionId===picked.get(s.id),'采用记录与选中版本不符');
+    if(p.schemaVersion===2)validateExtension(p,shotMap,refs);
+    need(utf8(JSON.stringify(p))<=MAX_BYTES,'备份超过 4 MiB，请分拆项目');
+    return p;
+  }
+  function legacy(data) {
+    // Only convert the static prototype shape. Never render or evaluate the source graph.
+    list(data.nodes,200);
+    need(Array.isArray(data.edges)&&typeof data.brief==='string'&&typeof data.title==='string','旧项目缺少节点、边或标题');
+    const oldIds=new Set();
+    for(const n of data.nodes){
+      need(keyOK(n?.id)&&!oldIds.has(n.id),'旧节点 ID 重复或无效');
+      oldIds.add(n.id);
+    }
+    list(data.edges,4000);
+    for(const edge of data.edges)need(oldIds.has(edge.from)&&oldIds.has(edge.to),'旧图含已丢失的引用');
+    const nodes=data.nodes.filter(n=>n.type==='shot');
+    need(nodes.length>0&&nodes.every(n=>n.data?.id===n.id&&Array.isArray(n.data.versions)),'不支持的旧镜头格式');
+    const p=project(data.title,nodes.map(n=>n.title),data.durationSec);
+    p.brief=[data.brief,data.videoType,data.targetPlatform||data.platform,data.style].filter(Boolean).join(' · ');
+    nodes.forEach((n,i)=>{
+      const s=p.shots[i],d=n.data;
+      Object.assign(s,{seconds:d.durationSec,objective:d.objective||'',framing:d.framing||'',motion:d.cameraMove||'',
+        prompt:d.prompt||'',negative:d.negativePrompt||'',references:[...(d.characterIds||[]),...(d.sceneIds||[]),...(d.styleIds||[])].join(' / ')});
+      list(d.versions,60);
+      const flags=d.versions.filter(v=>v.status==='selected').map(v=>v.id);
+      s.legacy='旧版待核对 · '+JSON.stringify({id:n.id,status:d.status,pointer:d.selectedVersionId,marked:flags,notes:d.notes});
+      d.versions.forEach(old=>{
+        need(keyOK(old.id)&&!oldIds.has(old.id),'旧候选 ID 重复或无效');oldIds.add(old.id);
+        const v=draft(s);
+        const result=old.resultUrl||'';
+        str(result);
+        if(present(result)){
+          if(usable({file:result})&&result.length<=200)v.file=result;
+          else v.priv=result;
+        }
+        v.model=old.model||'';v.prompt='';v.negative='';
+        v.legacy='旧版记录，未核实 · '+JSON.stringify({id:old.id,label:old.label,reason:old.reason,status:old.status});
+        s.versions.push(v);
+      });
+    });
+    return validate(p);
+  }
+  function parse(text) {
+    need(utf8(text)<=MAX_BYTES,'备份超过 4 MiB');
+    let data;
+    try {data=JSON.parse(text.replace(/^\uFEFF/,''))}catch{throw new Error('JSON 无效或文件不完整')}
+    if(data&&data.schemaVersion===undefined&&data.format===undefined&&Array.isArray(data.nodes))return {p:legacy(data),old:true};
+    return {p:validate(data),old:false};
+  }
+  function backup(p){return JSON.stringify(validate(p))}
+  // Upgrade only when a v2-only feature is used. v1 projects still round-trip.
+  function extend(p) {
+    if(p.schemaVersion===1)Object.assign(p,{schemaVersion:2,links:[],anchor:null});
+  }
+  function pin(p) {
+    const errors=issues(p);need(!errors.length,errors.join('\n'));
+    extend(p);
+    p.anchor={revision:p.revision,items:p.shots.map(s=>({shotId:s.id,versionId:s.selectedVersionId,title:s.title,seconds:s.seconds}))};
+  }
+  const MAX_FILE=48*1024*1024;
+  const TYPES=['image/png','image/jpeg','image/webp','video/mp4','video/webm','video/quicktime'];
+  function validateExtension(p,shotMap,refs) {
+    list(p.links,1200);
+    const targets=new Set([...refs,...p.shots.flatMap(s=>s.versions.map(v=>v.id))]);
+    for(const x of p.links) {
+      obj(x,'target hash size type');
+      need(targets.delete(x.target),'媒体关联重复或对象不存在');
+      need(typeof x.hash==='string'&&/^[a-f0-9]{64}$/.test(x.hash)&&TYPES.includes(x.type),'媒体指纹或格式错误');
+      need(Number.isSafeInteger(x.size)&&x.size>0&&x.size<=MAX_FILE,'媒体大小超限');
+    }
+    const a=p.anchor;
+    if(a===null)return;
+    obj(a,'revision items');list(a.items,120);
+    need(a.items.length>0&&Number.isSafeInteger(a.revision)&&a.revision>=0&&a.revision<=p.revision,'交接基线无效');
+    const ids=new Set();
+    for(const x of a.items){
+      obj(x,'shotId versionId seconds title');str(x.title,150);
+      need(Number.isInteger(x.seconds)&&x.seconds>0&&x.seconds<=86400,'基线秒数错误');
+      need(!ids.has(x.shotId)&&shotMap.get(x.shotId)?.has(x.versionId),'基线重复或版本归属无效');
+      need(p.history.some(e=>e.shotId===x.shotId&&e.to===x.versionId&&e.revision<=a.revision),'基线所指的采用记录不存在');
+      ids.add(x.shotId);
+    }
+  }
+  function link(p,target,fingerprint) {
+    extend(p);
+    const old=p.links.find(x=>x.target===target);
+    if(old){
+      need(old.hash===fingerprint.hash&&old.size===fingerprint.size,'内容指纹不同。即使同名也不会覆盖原版，请创建新修订。');
+      return;
+    }
+    p.links.push({target,hash:fingerprint.hash,size:fingerprint.size,type:fingerprint.type});
+  }
+  const stampTime=seconds=>[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  // A positive list for the editor. Never serialize a project into the reader.
+  function brief(p,include=false) {
+    validate(p);
+    const errors=issues(p,include);
+    need(!errors.length,errors.join('\n'));
+    const oldCredits=new Map(),rows=[],changes=[];
+    const remember=(v)=>{
+      for(const k of v?.refs||[]){
+        const a=getAsset(p,k),src=a.source.trim(),name=a.credit.trim();
+        oldCredits.set(JSON.stringify([src,name]),{source:safeText(src)?src:'请线下核对',name:safeText(name)?name:'请线下核对'});
+      }
+    };
+    let time=0;
+    for(const [i,s] of p.shots.entries()){
+      const v=selected(s),current=no(i);
+      const prior=p.anchor?.items.find(x=>x.shotId===s.id);
+      const last=p.anchor?prior?.versionId:[...p.history].reverse().find(e=>e.shotId===s.id&&e.to&&e.to!==v.id)?.to;
+      const old=s.versions.find(x=>x.id===last);
+      const was=prior?no(p.anchor.items.indexOf(prior)):current;
+      remember(old||(p.anchor?null:v));
+      const refs=v.refs.map(k=>getAsset(p,k));
+      const row={no:current,title:s.title,seconds:s.seconds,span:stampTime(time)+' – '+stampTime(time+s.seconds),
+        label:label(s,v),file:v.file.trim(),model:v.model,reason:reason(p,s),
+        sources:refs.map(a=>({label:a.label,source:a.source,credit:a.credit}))};
+      if(include){row.prompt=v.prompt;row.negative=v.negative}
+      time+=s.seconds;
+      const notes=[];
+      if(prior&&was!==current)notes.push('原 '+was);
+      if(prior&&prior.seconds!==s.seconds)notes.push(prior.seconds+'s → '+s.seconds+'s');
+      if(prior&&prior.title!==s.title)notes.push('更名');
+      if(p.anchor&&!prior)notes.push('新增镜头');
+      if(old&&old!==v)notes.push('替换文件');
+      if(notes.length){
+        changes.push({no:current,was,from:old?.file.trim()||'',to:row.file,what:notes.join(' · '),reason:row.reason,title:row.title});
+        row.changed=true;
+      }
+      rows.push(row);
+    }
+    const active=lines(p);
+    const diff=(a,b)=>[...a].filter(([k])=>!b.has(k)).map(([,v])=>({source:v.source,name:v.name}));
+    return {title:p.title,revision:p.revision,example:p.example,total:time,rows,changes,
+      comparison:p.anchor?'与交接基线 r'+p.anchor.revision+' 对比':'逐镜对比上一个不同采用版',
+      credits:[...active.values()],added:diff(active,oldCredits),removed:diff(oldCredits,active)};
+  }
+
+
+  // Only exact placeholders count. A note or an actual name can contain "pending".
+  function signed(a) {
+    const placeholder=/^(?:(?:source|credit|attribution|license)\s+(?:pending|tbd|unknown)|(?:pending|tbd)\s+(?:source|credit|attribution|license)|pending|tbd|to be confirmed|(?:来源|署名|授权)?待(?:定|补|核对|确认|填写|核实))$/i;
+    return a && a.reviewed && [a.label,a.source,a.credit].every(present)
+      && ![a.source,a.credit].some(t=>placeholder.test(t.trim()));
+  }
+
+  // A per-shot "last different take" can describe a cut that never existed.
+  // Send a baseline only for a complete, shareable, pinned selection.
+  function cutCredits(p) {
+    validate(p);
+    const warnings=issues(p);
+    need(!warnings.length,warnings.join('\n'));
+    const prior=new Map((p.anchor?.items||[]).map(x=>[x.shotId,x.versionId]));
+    const assets=new Map(p.assets.map(a=>[a.id,a]));
+    const publicLine=a=>signed(a)&&[a.source,a.credit].every(safeText);
+    let scope=!p.anchor?'current':prior.size!==p.shots.length?'partial':'pinned';
+    if(scope==='pinned'&&p.shots.some(s=>{
+      const old=s.versions.find(v=>v.id===prior.get(s.id));
+      return !old.refs.length || old.refs.some(id=>!publicLine(assets.get(id)));
+    })) scope='unavailable';
+
+    const packet={assets:[],shots:[],selected:{}};
+    if(scope==='pinned')packet.baseline={};
+    const aliases=new Map();
+    function reference(key) {
+      if(!aliases.has(key)){
+        const a=assets.get(key);
+        need(publicLine(a),'Check public credits');
+        const id='R'+String(aliases.size+1).padStart(2,'0');
+        aliases.set(key,id);
+        packet.assets.push({id,label:id,source:a.source.trim(),credit:a.credit.trim(),reviewed:true});
+      }
+      return aliases.get(key);
+    }
+    p.shots.forEach((s,i)=>{
+      const id=no(i),versions=[];
+      s.versions.forEach((v,index)=>{
+        const chosen=v.id===s.selectedVersionId;
+        const pinned=scope==='pinned'&&v.id===prior.get(s.id);
+        if(!chosen&&!pinned)return;
+        const alias=id+'-'+letter(index);
+        versions.push({id:alias,file:alias+'.ref',revision:index+1,assets:v.refs.map(reference)});
+        if(chosen)packet.selected[id]=alias;
+        if(pinned)packet.baseline[id]=alias;
+      });
+      packet.shots.push({id,title:id,versions});
+    });
+    return {packet,scope};
+  }
+
+
+  // Group exact public credit lines, even when several asset IDs share them.
+  function creditGroups(packet) {
+    const byId=new Map(packet.assets.map(a=>[a.id,a]));
+    function collect(picks) {
+      const rows=new Map();
+      for(const shot of packet.shots) {
+        const chosen=shot.versions.find(v=>v.id===picks[shot.id]);
+        for(const id of chosen.assets) {
+          const {source,credit}=byId.get(id), key=JSON.stringify([source,credit]);
+          if(!rows.has(key))rows.set(key,{source,credit,shots:[]});
+          const entry=rows.get(key);
+          if(!entry.shots.includes(shot.id))entry.shots.push(shot.id);
+        }
+      }
+      return rows;
+    }
+    const active=collect(packet.selected);
+    if(!packet.baseline)return {current:[...active.values()]};
+    const old=collect(packet.baseline);
+    const match=(a,b,keep)=>[...a].filter(([key])=>b.has(key)===keep).map(([,v])=>v);
+    return {added:match(active,old,false),removed:match(old,active,false),retained:match(active,old,true)};
+  }
+
+
+  function issues(p,include=false,lang='zh') {
+    const en=lang==='en';
+    const text=(zh,english)=>en?english:zh;
+    const alerts=[],files=new Set();
+    if(!present(p.title))alerts.push(text('请补项目名','Please add a project name'));
+    if(!p.target||total(p)!==p.target)alerts.push(text('时长合计 '+total(p)+' 秒，目标 '+p.target+' 秒','Total duration '+total(p)+' seconds; target '+p.target+' seconds'));
+    if(!safeText(p.title))alerts.push(text('项目名疑似含私有地址或凭据','Project name may contain a private path or credential'));
+    p.shots.forEach((s,i)=>{
+      const add=t=>alerts.push(no(i)+' · '+t);
+      const v=selected(s);
+      if(!s.seconds||!present(s.title))add(text('请补镜头名与正整数时长','Add a shot name and a positive integer duration'));
+      if(!v){add(s.state==='redo'?text('需要重做','Needs rework'):text('尚未采用版本','No version selected'));return}
+      const name=v.file.trim().normalize().toLowerCase();
+      if(!usable(v)||files.has(name))add(text('文件名无效或重复，请给出唯一交接名','Invalid or duplicate filename; provide a unique handoff name'));
+      const prior=p.anchor?p.anchor.items.find(x=>x.shotId===s.id)?.versionId:
+        [...p.history].reverse().find(e=>e.shotId===s.id&&e.to&&e.to!==v.id)?.to;
+      if(prior&&prior!==v.id&&s.versions.find(x=>x.id===prior)?.file.trim().normalize().toLowerCase()===name)
+        add(text('新旧版本使用同一交接名，请修订并给新版本唯一文件名','Old and new versions use the same handoff name; revise it and give the new version a unique filename'));
+      files.add(name);
+      const words=[s.title,v.file,v.model];
+      if(include)words.push(v.prompt,v.negative);
+      if(!words.every(safeText)||!safeReason(reason(p,s)))add(text('交接字段疑似含链接、路径或凭据，请移除或关闭附带指令','Handoff fields may contain a link, path, or credential. Remove it or turn off included prompts'));
+      if(!v.refs.length)add(text('缺少来源。自制素材也需登记来源与署名要求','Missing source. Original material still needs a source and credit requirement'));
+      for(const ref of v.refs) {
+        const a=getAsset(p,ref);
+        if(!signed(a))add((a?.label||ref)+' · '+text('来源或署名待核对','Source or credit needs review'));
+        else if(![a.source,a.credit,a.label].every(safeText))add(text('素材公开字段疑似含私有数据','Public source fields may contain private data'));
+      }
+    });
+    return alerts;
+  }
+  function csvCell(v) {
+    let text=String(v).replace(/[\r\n\t]+/g,' ');
+    if(/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(text))text="'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
+  }
+  function md(t) {
+    return String(t).replace(/[\r\n\t]/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/[\\\x60*_[\]{}()#+!|~]/g,'\\$&');
+  }
+  function handoff(p,include=false) {
+    validate(p);
+    const info=brief(p,include);
+    const rows=[['shot_no','shot_id','title','seconds','selected_version','version_id','file','model','reason','sources','credits','revision']];
+    if(include)rows[0].push('prompt','negative_prompt');
+    const body=['# '+md(p.title)+' · 剪辑交接','',p.shots.length+' 镜头 · '+total(p)+' 秒 · r'+p.revision,''];
+    p.shots.forEach((s,i)=>{
+      const v=selected(s),as=v.refs.map(k=>getAsset(p,k)),why=reason(p,s);
+      const sources=as.map(a=>a.label+'（'+a.source+'）').join(' / ');
+      const credits=[...new Set(as.map(a=>a.credit))].join(' / ');
+      const row=[no(i),s.id,s.title,s.seconds,label(s,v),v.id,v.file.trim(),v.model,why,sources,credits,p.revision];
+      if(include)row.push(v.prompt,v.negative);
+      rows.push(row);
+      body.push('## '+no(i)+' '+md(s.title)+' · '+s.seconds+' 秒','',
+        '- 采用 '+label(s,v)+' · '+md(v.file.trim())+' · '+md(v.model),
+        '- 理由　'+md(why),'- 来源　'+md(sources),'- 署名　'+md(credits));
+      if(include)body.push('- 版本指令　'+md(v.prompt),'- 负向词　'+md(v.negative));
+      body.push('');
+    });
+    body.push('## 片尾署名','');
+    for(const l of lines(p).values())body.push('- '+md(l.name)+' · '+md(l.source)+' · '+l.shots.join('、'));
+    if(info.changes.length){
+      body.push('','## 最近替换（'+info.comparison+'）','');
+      for(const c of info.changes)body.push('- '+c.no+'　'+md(c.from||'新增')+' → '+md(c.to)+'　'+c.what+'　'+md(c.reason));
+      const credits=arr=>arr.map(l=>md(l.name)+'（'+md(l.source)+'）').join('、');
+      body.push('','新增署名 '+(credits(info.added)||'无')+'　移除署名 '+(credits(info.removed)||'无'));
+    }
+    body.push('','请另行传递媒体。交付前核对文件、署名和授权范围。');
+    return {info,csv:'\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n',md:body.join('\n')+'\n'};
+  }
+  return {pin,link,brief,TYPES,MAX_FILE,id,now,clone,no,letter,need,usable,present,MAX_BYTES,asset,shot,draft,project,selected,getAsset,label,
+    reason,total,uses,lines,difference,choose,removeAsset,demo,practice,validate,parse,backup,issues,handoff,cutCredits,creditGroups};
+});
+
+/* Original synthetic storyboard illustrations; no remote or private media. */
+window.sceneArt=(()=>{
+  const cache=new Map();
+  const palettes=[
+    ['#7daaa9','#fce8ba','#faac76','#b5c3b0','#61959a','#355e66','#123941','#8bbebe'],
+    ['#59898b','#f5ebba','#fff2af','#c8cfae','#809f8c','#245858','#183933','#6aad9b'],
+    ['#e98960','#ffda92','#fff2b0','#e79069','#ab6858','#75494a','#382d39','#dc845c'],
+    ['#316782','#f4d59a','#fff0ab','#97aaa6','#527d87','#30485a','#152b3d','#538b9a'],
+    ['#5c6394','#ffbd80','#ffe7ae','#c47c77','#735975','#484168','#201f37','#756283'],
+    ['#363e62','#f3a88b','#ffe4a9','#b57170','#705270','#33405c','#171d2b','#545474']
+  ];
+  function render(n) {
+    const [top,sky,sun,haze,far,mid,ink,lake]=palettes[n];
+    let seed=1357+n*577;
+    const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+    const round=x=>Math.round(x*10)/10;
+    const sx=[506,232,540,257,412,175][n],sy=[105,92,101,86,123,97][n];
+    const rect=(x,y,w,h,c,o=1)=>'<rect x="'+round(x)+'" y="'+round(y)+'" width="'+round(w)+'" height="'+round(h)+'" fill="'+c+'" opacity="'+o+'"/>';
+    const path=(d,c,o=1)=>'<path d="'+d+'" fill="'+c+'" opacity="'+o+'"/>';
+    const gradient=(k,c,d)=>'<linearGradient id="'+k+'" x2="0" y2="1"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient>';
+    let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340"><defs>'+
+      gradient('air',top,sky)+gradient('lake',sky,lake)+
+      '<radialGradient id="halo"><stop stop-color="'+sun+'" stop-opacity=".8"/><stop offset="1" stop-color="'+sky+'" stop-opacity="0"/></radialGradient></defs>';
+    out+=rect(0,0,800,218,'url(#air)')+rect(0,215,800,130,'url(#lake)')+
+      '<circle cx="'+sx+'" cy="'+sy+'" r="177" fill="url(#halo)"/><circle cx="'+sx+'" cy="'+sy+'" r="32" fill="'+sun+'"/>';
+    for(let i=0;i<32;i++){
+      const x=rnd()*850-120,y=30+rnd()*118;
+      out+=path('M'+round(x)+' '+round(y)+'q55 -5 96 -2l60 2z',sky,.25);
+    }
+    const ridges=[haze,far,mid,ink];
+    for(let i=0;i<4;i++){
+      let points=[],noise=0;
+      for(let x=-10;x<=812;x+=4){
+        noise=noise*.79+(rnd()-.5)*12;
+        const z=Math.abs(x-(n%2?325:480))/500;
+        const y=133+30*i-(z*(65+i*25))+Math.sin(x*.018+2*i+n)*22+Math.sin(x*.052-i)*7+noise;
+        points.push(round(x)+' '+round(Math.min(216,y)));
+      }
+      out+=path('M-10 217L'+points.join(' ')+'L812 217Z',ridges[i],i===3?.8:.7);
+    }
+    // Coves and reflected hills
+    out+=path('M0 182Q104 178 201 205T341 215L30 232L118 237L0 262Z',ink,.86)+
+      path('M800 154Q742 203 586 217L760 228L702 234L800 258Z',ink,.9);
+    for(let i=0;i<106;i++){
+      const y=217+rnd()*123,x=rnd()*820-20;
+      out+=rect(x,y,rnd()*60+4,1+rnd()*1.5,i%3?mid:sky,.28);
+      out+=rect(sx+(rnd()-.5)*(y-137)-12,y,rnd()*34,1+rnd(),sun,.55);
+    }
+    if(n===2) {
+      for(let i=0;i<7;i++){
+        const x=i*120-20;
+        out+=path('M'+x+' 224v-62h122v62h-10v-6a51 43 0 0 0-102 0v6Z',ink);
+        out+=rect(x,224,15,12,mid,.5);
+      }
+      for(let x=0;x<800;x+=15)out+=rect(x,151,3,13,ink);
+      out+=rect(0,153,800,2,ink)+rect(0,161,800,4,ink);
+    }
+    if(n===3) {
+      for(const x of [134,576]){
+        out+=rect(x-4,63,10,156,ink)+rect(x-12,213,26,7,ink)+rect(x-4,63,4,102,sky,.52);
+        for(let i=-11;i<=11;i++)out+=('<path d="M'+x+' 69 L'+(x+i*19)+' 172" stroke="'+ink+'" stroke-width="1.7" opacity=".9"/>');
+      }
+      out+=rect(0,169,800,7,ink)+rect(0,167,800,1,ink);
+      for(let x=6;x<800;x+=22)out+=rect(x,167,4,2,sun);
+    }
+    if(n>3) {
+      for(let x=0;x<284;x+=36){
+        const y=155+Math.round(rnd()*50);
+        out+=rect(x,y,44,65,ink)+path('M'+(x-9)+' '+y+'q19 -5 32 -20q14 13 33 20Z',ink);
+        for(let a=5;a<38;a+=9)out+=rect(x+a,y+6,4,9,sun,.88);
+      }
+      out+=path('M0 243L260 219L385 234L0 305Z',ink);
+      for(let i=0;i<6;i++)out+=rect(35+i*57,250-i*4,7,42,ink);
+    }
+    // Fishing boat, cabin and pennant
+    const bx=[412,280,387,425,416,355][n],by=n>=4?275:257;
+    out+='<g transform="translate('+bx+' '+by+') scale('+(n===1?.58:n>=4?1.14:.85)+')">'+
+      path('M0 0Q78 9 152 -4L137 11H19Z',ink)+path('M37 2L45 -17H103L116 2Z',ink)+
+      rect(52,-13,19,10,sky)+rect(75,-13,22,10,sun)+rect(88,-56,2,40,ink)+
+      path('M90 -55l28 8-28 2Z','#d96740')+path('M13 16l128 -1-16 5H30Z',mid,.48)+'</g>';
+    for(let i=0;i<6;i++){
+      const x=(n%2?520:245)+rnd()*118,y=44+rnd()*49;
+      out+='<path d="M'+round(x)+' '+round(y)+'q6 -2 10 4q4 -7 13 -7" stroke="'+ink+'" stroke-width="2" fill="none"/>';
+    }
+    for(let i=0;i<2;i++)out+=path(i?'M800 294L648 321L584 340H800Z':'M0 275L147 318L313 340H0Z',ink,.9);
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(out+'</svg>');
+  }
+  return function(n){if(!cache.has(n))cache.set(n,render(n));return cache.get(n)};
+})();
+
+;(()=>{
+const $=id=>document.getElementById(id);
+const F=window.Frame;
+const buttons=Array.from(document.querySelectorAll('[data-cut]'));
+let zh=new URLSearchParams(location.search).get('lang')==='zh',cut=1,packet;
+const tr=(en,cn)=>zh?cn:en;
+function paint(){
+ const lang=tr('en','zh');
+ const p=F.demo(lang);
+ F.pin(p);
+ for(let i=1;i<=cut;i++){
+  const s=p.shots[i];
+  F.choose(p,s,s.versions[1].id,'Use take B');
+  p.revision++;
+ }
+ packet=F.cutCredits(p).packet;
+ const g=F.creditGroups(packet);
+ document.documentElement.lang=tr('en','zh-CN');
+ $('lang').textContent=tr('中文','English');
+ $('film').textContent=tr('A River Day  /  12 seconds','河岸一日  /  12 秒');
+ $('title').textContent=tr('Can you drop the old bridge credit?','换掉桥的镜头，就能删掉乙的署名吗？');
+ $('cuts').setAttribute('aria-label',tr('Compare cuts','对照剪辑版本'));
+ buttons.forEach((b,i)=>{
+   b.textContent=tr(['Original','Swap S02','Reuse in S03'],['原版','换掉 S02','S03 复用'])[i];
+   b.setAttribute('aria-pressed',String(i===cut));
+ });
+ $('reason').textContent=tr([
+  'B supplied the bridge reference for shot 2. A supplied the water reference for shots 1 and 2.',
+  'Yes. A new bridge replaces B’s reference in shot 2. Now try using the old reference in shot 3.',
+  'No. Shot 2 still uses the new bridge. Shot 3 brings B’s reference back, so both B and C need credit.'
+ ],[
+  '乙的桥图用于第 2 镜。甲的水面参考同时用于第 1 镜和第 2 镜。',
+  '可以。第 2 镜换成丙的桥图，已经没有镜头使用乙的图。再试试让第 3 镜复用旧图。',
+  '这次不能删。第 2 镜用丙的新桥图，第 3 镜又用到乙的旧桥图，两人都要署名。'
+ ])[cut];
+ $('rollTitle').textContent=tr('End credits','片尾署名');
+ $('count').textContent=tr(g.added.length+' added · '+g.removed.length+' removed','新增 '+g.added.length+' · 移除 '+g.removed.length);
+ $('lines').replaceChildren();
+ p.assets.forEach((a,i)=>{
+   const matches=row=>row.source===a.source&&row.credit===a.credit;
+   const active=[...g.added,...g.retained].find(matches);
+   if(!active&&!g.removed.some(matches))return;
+   const div=document.createElement('div');
+   div.className='row '+(!active?'off':i===1&&cut===2?'back':g.added.some(matches)?'new':'');
+   const badge=document.createElement('span'),name=document.createElement('div'),label=document.createElement('b'),src=document.createElement('em'),shots=document.createElement('span');
+   badge.textContent=tr('ABCD','甲乙丙丁')[i];label.textContent=a.label;src.textContent=a.source;
+   shots.className='id';
+   shots.textContent=active?active.shots.join(' + '):tr('Removed','移除');
+   name.append(label,src);div.append(badge,name,shots);$('lines').append(div);
+ });
+ $('strip').replaceChildren();
+ p.shots.forEach((s,i)=>{
+   const take=F.label(s,F.selected(s)),fig=document.createElement('figure');
+   const img=document.createElement('img'),num=document.createElement('span');
+   img.src=window.sceneArt(2*i+Number(take==='B'));
+   img.alt=s.title+' · '+take; num.textContent=F.no(i)+' '+take;
+   if(take==='B')fig.className='changed';
+   fig.append(img,num);$('strip').append(fig);
+ });
+ $('studio').textContent=tr('Open the studio ↗','打开镜头台 ↗');
+ $('studio').href='https://shizhen-yi.github.io/shizhen-yi/framelog/studio.html?lang='+lang;
+ $('feedback').textContent=tr('Share feedback','乙的去留清楚吗？');
+ $('feedback').href='https://shizhen-yi.github.io/shizhen-yi/feedback/?project=P16&task=credits&lang='+lang;
+ $('save').textContent=tr('Save credit check JSON','下载署名核对 JSON');
+ $('how').textContent=tr('Verify this cut with Python','用 Python 复核这个版本');
+ $('steps').textContent=tr('Extract cut-credits.zip into an empty folder. Put the saved JSON beside SKILL.md and run the command below. Compare credit_delta with the original cut.','将 cut-credits.zip 解压到空目录，把下载的 JSON 放在 SKILL.md 旁边。运行下方命令，查看 credit_delta 与原版的差异。');
+ $('note').textContent=tr('Fictional credits and storyboard. The check tracks references only. Confirm permissions separately.','插画与署名均为虚构。工具只跟踪引用，素材使用权限需另行核实。');
+}
+buttons.forEach((b,i)=>b.onclick=()=>{cut=i;paint()});
+$('lang').onclick=()=>{zh=!zh;paint()};
+$('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)+'\n'],{type:'application/json'}));
+ link.download='cut-credits.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+paint();
+})();
+</script>
+</body>
+</html>

@@ -582,6 +582,30 @@ function mediaDialog(key){
 }
 
 
+function creditPanel(check) {
+  const {packet,scope}=check,groups=F.creditGroups(packet);
+  const titles={
+    added:tr('新增','Added'),removed:tr('移除','Removed'),
+    retained:tr('仍需保留','Still needed'),current:tr('当前署名','Current credits')
+  };
+  const explanation={
+    pinned:tr('与基线 r'+p.anchor?.revision+' 对比，镜号按当前顺序。','Compared with baseline r'+p.anchor?.revision+' using today’s shot numbers.'),
+    current:tr('未设交接基线。JSON 仅含当前署名。收到交接后先设基线，再换版。','No saved baseline. JSON covers the current cut only. Save a baseline before changing takes.'),
+    partial:tr('镜头集合已变。JSON 只核对当前署名，不计算差异。','The shot list changed. JSON covers the current cut only, without a comparison.'),
+    unavailable:tr('旧版有待核对或不宜分享的来源。JSON 仅含当前署名。','An earlier source needs review or is private. JSON covers the current cut only.')
+  }[scope];
+  const lists=Object.entries(groups).map(([key,rows])=>`<details data-credits="${key}">
+    <summary>${titles[key]} <strong>${rows.length}</strong></summary>
+    ${rows.length?`<ul>${rows.map(row=>`<li><b>${esc(row.credit)}</b> · ${esc(row.source)}<small>${esc(row.shots.join(" / "))}</small></li>`).join('')}</ul>`:tr('无','None')}
+  </details>`).join('');
+  return `<section class="creditPanel">
+    <strong>Cut Credits</strong> · ${esc(explanation)}
+    <div class="creditGroups">${lists}</div>
+    <div class="creditExport"><small>${tr("包含来源与署名原文。镜头、文件和素材使用代号，不含指令。仅用于复核，不能恢复项目。","Includes actual sources and credit text. Shot, file and asset labels are aliases. No prompts. For checking only, not a backup.")}</small>
+    ${btn("cutCredits",tr("下载署名核对 JSON","Save credit check JSON"),"down")}</div>
+  </section>`;
+}
+
 let delivery;
 function deliver(){
   modal(tr("剪辑交接","Editor handoff"),`<div class="bar"><strong>${esc(p.title)} · r${p.revision}</strong>${chip(tr("仅采用项","Selected takes only"))}</div>
@@ -599,10 +623,12 @@ function deliver(){
       return;
     }
     delivery=F.handoff(p,include);
+    delivery.check=F.cutCredits(p);
     delivery.html=renderReader(delivery.info,sceneArt,$('handoffLanguage').value);
     readerURL=URL.createObjectURL(new Blob([delivery.html],{type:'text/html;charset=utf-8'}));
     $('delivery').innerHTML=`<div class="actions exports">${btn('html',tr("下载只读交接页","Download read-only handoff"),'down','primary')}${btn('csv',tr("下载 CSV","Download CSV"),'down')}${btn('md',tr("下载 Markdown","Download Markdown"),'down')}${btn('copyDelivery',tr("复制交接","Copy handoff"),'copy')}</div>
       <p class="sendNote">${tr("独立 HTML，可离线打开。请另行传递媒体。","Offline HTML. Send media separately. ")}${p.links?.some(x=>!M.get(x.target))?tr("仍有本机媒体未重连，请核对交接文件。","Some local media is still disconnected. review the handoff."):''}</p>
+      ${creditPanel(delivery.check)}
       <iframe title="${tr("只读交接页预览","Read-only handoff preview")}" sandbox="" src="${readerURL}"></iframe>
       <div class="bar compareFooter"><small>${esc(tr(delivery.info.comparison,p.anchor?'Compared with baseline r'+p.anchor.revision:'Compared with each shot’s previous selection'))}${tr("。对方收到本次清单后，可记录下次对照起点。",". Save a baseline after the editor receives this handoff.")}</small>${btn('pin',tr("设为下次交接基线","Save baseline"),'ok')}</div>`;
   };
@@ -725,9 +751,12 @@ document.addEventListener('click',async e=>{
         F.need(await flush()&&await checkLatest(),tr("请处理未保存的改动或载入最新版本","Handle unsaved changes or load the latest version"));deliver();break;
       case 'pin':
         modal(tr("记录交接基线","Save handoff baseline"),`<p>${tr("将本次 r","Use revision r")}${p.revision}${tr(" 的顺序、时长与采用版本设为下一次比较起点。已有基线将被替换。请先下载本次交接文件。"," as the next comparison starting point. The existing baseline will be replaced. Download this handoff first.")}</p>`,tr("确认基线","Save baseline"),()=>{update(()=>F.pin(p));toast(tr("已记录交接基线","Handoff baseline recorded"))});break;
-      case 'csv':case 'md':case 'html':case 'copyDelivery':
+      case 'cutCredits':case 'csv':case 'md':case 'html':case 'copyDelivery':
         F.need(delivery&&await checkLatest(),tr("其他窗口已更新，请重新载入再交接","Another window has updated the project. reload before handing off"));
-        if(act==='copyDelivery')await copyText(delivery.md);
+        if(act==='cutCredits'){
+          const {scope,packet}=delivery.check;
+          download(scope==='pinned'?'cut-credits.json':'current-credits.json',JSON.stringify(packet,null,2)+'\n','application/json');
+        }else if(act==='copyDelivery')await copyText(delivery.md);
         else download((act==='csv'?'selected':'handoff')+'-'+p.id.slice(-8)+'-r'+p.revision+'.'+act,delivery[act],act==='csv'?'text/csv;charset=utf-8':act==='html'?'text/html;charset=utf-8':'text/markdown;charset=utf-8');
         break;
       case 'tasks':tasks();break;
